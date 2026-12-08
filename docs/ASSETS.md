@@ -10,3 +10,5 @@
 - `docs/screenshots/wuxin-3d-showcase.mp4`：3D 展示短视频。
 - `A1证据_修订版_当前复测补充.pdf`：证据补充 PDF。
 - `quant_evidence_source.docx`：量化证据源文档。
+
+原始车模 `id4-model.glb` 超过网页单文件限制时，仓库中提供 `id4-model.glb.part1`、`part2`、`part3` 分卷，运行 `scripts/reassemble-id4-model.ps1` 可合并还原。
