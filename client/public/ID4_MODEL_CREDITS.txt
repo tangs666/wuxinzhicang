@@ -1,0 +1,10 @@
+2021 Volkswagen ID.4 First Edition
+Author: tonielpro520
+Source: https://sketchfab.com/3d-models/2021-volkswagen-id4-first-edition-d4181a09ebbc4b9a9b6e1480070d141c
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License URL: https://creativecommons.org/licenses/by/4.0/
+Changes: model scale/orientation and metallic-silver materials were adapted for the cockpit display.
+
+Three.js 0.180.0
+License: MIT
+The corresponding license is included in ../vendor/three/LICENSE.

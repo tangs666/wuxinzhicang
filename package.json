@@ -1,0 +1,9 @@
+{
+  "name": "智能座舱助手重构版",
+  "version": "0.2.6",
+  "description": "智能座舱助手：新能源车座舱能耗与空气健康助手。未开口，已知心。",
+  "type": "module",
+  "private": true,
+  "scripts": { "start": "node start.mjs", "test": "node tests/run_tests.mjs" },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,13 @@
+# 运行期文件与密钥，一律不进 zip、不进仓库
+.env.local
+.env
+memory.json
+audit.json
+*.log
+node_modules/
+UI界面重构版1.0.zip
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.tmp

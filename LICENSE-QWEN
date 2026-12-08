@@ -1,0 +1,11 @@
+Qwen-track 方案 B —— 基于 QwenAudio/qwen-audio-agent v2.1.0 examples/smart-cockpit（Apache License 2.0）改编。
+
+主底座来源：https://github.com/QwenAudio/qwen-audio-agent
+许可证全文：http://www.apache.org/licenses/LICENSE-2.0
+原作者：Zhang Binbin、Li Xu、Peng Zhendong、Kong Yuxiang（见 ANALYSIS.md §2）。
+
+本包未直接复制上游源码文件（见 ANALYSIS.md §0 安全说明），而是按其架构与工具清单重写的洁净室适配实现；改动清单见 ANALYSIS.md §7。Apache-2.0 要求保留本声明、注明改动，不得声称整套为己方原创。
+
+v0.2.0 更新（2026-12-03）：上游的 3D 车模文件（tesla-model-3.glb）已从本包移除，
+客户端的车改为本包自绘的通用银色 SUV，不再借用上游车模；Apache-2.0 声明保留，
+因为主底座架构与工具清单仍按 QwenAudio/qwen-audio-agent 改编。

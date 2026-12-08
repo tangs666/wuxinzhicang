@@ -1,0 +1,3 @@
+# This is a Node.js project; it has no Python package dependencies.
+# Runtime requirement: Node.js >= 18. See package.json.
+# Install JavaScript dependencies with: npm install

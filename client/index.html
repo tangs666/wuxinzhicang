@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能座舱助手</title>
+<script>try{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233E6AE1'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='700' text-anchor='middle' fill='white'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js"}}</script>
+</head>
+<body>
+<div class="device">
+  <div class="screen">
+    <!-- ===== 顶栏：档位 + 品牌 + 天气 + 语音 + 遥测状态 + 时钟 ===== -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="gear-strip" aria-label="档位指示"><span class="is-active">P</span><span>R</span><span>N</span><span>D</span></div>
+        <span class="logo-mark">悟心智舱</span>
+        <span class="brand-tagline">未开口，已知心</span>
+      </div>
+      <div class="weather"><span id="weatherText">合肥 小雨 18°</span></div>
+      <div class="top-voice">
+        <button class="top-mic" id="bigMicBtn" title="语音输入：点一下直接说话" aria-label="语音输入">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+        </button>
+        <span class="top-mic-label">语音唤醒</span>
+        <button class="top-stop" id="stopSpeakBtn" title="停止播报 / 打断">停止播报</button>
+      </div>
+      <div class="status-icons">
+        <span class="status-chip" title="电池电量"><b id="batteryText">72%</b></span>
+        <span class="status-chip" title="续航里程"><b id="rangeTop">280</b> km</span>
+        <span class="status-chip" title="座舱温度"><b id="cabinTempTop">26°C</b></span>
+        <span class="status-chip" title="车内空气"><b id="airTop">优 · PM2.5 12</b></span>
+        <span id="clock">--:--</span>
+        <button class="top-mini" id="themeToggle" title="切换白天/黑夜模式">浅色</button>
+        <button class="top-mini" id="goAudit" title="审计页">审计</button>
+      </div>
+    </header>
+
+    <!-- ===== 视图 1：座舱主页（3D 车模视觉核心 + 右侧克制分段面板） ===== -->
+    <main class="screen-view is-active" id="view-main">
+      <div class="hero-grid">
+        <section class="hero-center">
+          <div class="hero-greet">
+            <div class="hero-greet-left">
+              <div class="pet hero-pet" id="heroPet" data-state="idle" title="小助手状态：点一下打招呼">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-label="座舱助手">
+                  <rect x="4" y="7" width="16" height="12" rx="4"/>
+                  <line x1="12" y1="3" x2="12" y2="7"/>
+                  <circle cx="9.5" cy="12.5" r="1" fill="currentColor" stroke="none"/>
+                  <circle cx="14.5" cy="12.5" r="1" fill="currentColor" stroke="none"/>
+                  <path d="M9.5 16h5"/>
+                </svg>
+              </div>
+              <div class="hero-greet-text">
+                <span class="hero-greet-city">合肥 · 小雨 · 12月2日</span>
+                <strong>您好，有什么可以帮您？</strong>
+              </div>
+            </div>
+            <div class="hero-greet-actions">
+              <button class="hero-theme" id="heroThemeBtn" title="切换白天/黑夜模式">浅色模式</button>
+            </div>
+          </div>
+
+          <!-- 3D 车模舞台 + 静态车图降级层 + 车内平铺控制面板 -->
+          <div class="car-stage" id="carStage">
+            <div class="car-frame">
+              <canvas class="hero-car" id="car3dCanvas" role="img" aria-label="2021 Volkswagen ID.4 三维车模"></canvas>
+            </div>
+
+            <!-- 自动降级静态车图 + 交互热区 -->
+            <div class="car-fallback-stage" id="carFallbackStage" hidden>
+              <div class="car-fallback-wrap">
+                <img class="car-fallback-img" src="/public/silver-suv.png" alt="大众 ID.4 静态交互视图">
+                <button class="car-hotspot" data-part="frontLight" style="left:14%;top:54%">前大灯</button>
+                <button class="car-hotspot" data-part="frunk" style="left:23%;top:38%">前舱</button>
+                <button class="car-hotspot" data-part="window-FL" style="left:45%;top:30%">车窗</button>
+                <button class="car-hotspot" data-part="door-FL" style="left:46%;top:58%">主驾门</button>
+                <button class="car-hotspot" data-part="charge" style="left:76%;top:46%">充电口</button>
+                <button class="car-hotspot" data-part="trunk" style="left:87%;top:48%">后备厢</button>
+                <button class="car-hotspot" data-part="rearLight" style="left:90%;top:62%">尾灯</button>
+              </div>
+            </div>
+
+            <!-- 左上角半透明时间与天气信息卡（不遮挡整车） -->
+            <div class="hero-time-weather" id="heroTimeWeather">
+              <div class="hero-clock-row">
+                <span class="hero-clock" id="heroClock">20:00</span>
+                <div class="hero-weather-meta">
+                  <span class="hero-weather-main" id="heroWeather">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
+                    <span>晴 26℃</span>
+                  </span>
+                  <span class="hero-date-sub">合肥 · 荒漠夕阳主题</span>
+                </div>
+              </div>
+              <div class="hero-quick-telemetry">
+                <span><b id="speedNum">0</b> km/h</span>
+                <span>电量 <b id="heroSoc">72%</b></span>
+                <span>续航 <b id="heroRange">280</b> km</span>
+                <span>空调 <b id="heroHudTemp">25.0°C</b></span>
+                <span id="heroDriveMode">舒适</span>
+              </div>
+            </div>
+
+            <span class="car-3d-hint" id="carModelStatus">ID.4 3D 车模加载中…</span>
+            <span class="car-model-credit">3D 模型：<a href="https://sketchfab.com/3d-models/2021-volkswagen-id4-first-edition-d4181a09ebbc4b9a9b6e1480070d141c" target="_blank" rel="noopener noreferrer">tonielpro520</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span>
+
+            <div class="car-badges">
+              <span class="car-badge" id="badgeTemp">空调 25.0° · 制冷</span>
+              <span class="car-badge" id="badgeSeat" hidden>座椅加热 主驾 2 档</span>
+              <span class="car-badge" id="badgeAir">PM2.5 68</span>
+              <button class="car-side-toggle" id="heroSideToggle" title="展开/收起座舱状态与语音面板">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
+                <span>座舱面板</span>
+              </button>
+            </div>
+
+            <div class="car-charge-badge" id="carChargeBadge" hidden>
+              <span class="car-charge-dot"></span>
+              <span id="carChargeBadgeText">充电中 · 72% · 7.0 kW</span>
+            </div>
+
+            <div class="car-stage-actions">
+              <button class="car-camera-reset" id="carCameraReset" hidden>返回整车视角</button>
+              <button class="car-ctrl-open" id="carCtrlToggle" title="打开全车控抽屉">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>车控</span>
+              </button>
+            </div>
+
+            <!-- 车内主驾平铺面板（点击主驾车门平滑穿门进入） -->
+            <div class="cabin-panel" id="cabinPanel" hidden>
+              <div class="cabin-head">
+                <div class="cabin-head-title">
+                  <strong>主驾座舱视角</strong>
+                  <span>仪表、空调与座椅平铺直控，与整车状态实时双向同步</span>
+                </div>
+                <button class="btn-primary" id="cabinExitBtn">返回整车视角</button>
+              </div>
+              <div class="cabin-cluster">
+                <div class="cabin-metric"><span>当前档位</span><strong>P</strong></div>
+                <div class="cabin-metric"><span>车速</span><strong><span id="cabinSpeed">0</span> km/h</strong></div>
+                <div class="cabin-metric"><span>剩余电量</span><strong id="cabinSoc">72%</strong></div>
+                <div class="cabin-metric"><span>预估续航</span><strong><span id="cabinRange">280</span> km</strong></div>
+              </div>
+              <div class="cabin-grid">
+                <div class="cabin-card">
+                  <div class="cabin-card-head"><strong>座舱空调</strong><span id="cabinAcNote">25°C · 3 档</span></div>
+                  <div class="cabin-tile-row">
+                    <button class="cabin-tile" data-cabin-cmd="ac"><span>空调开关</span><small id="cabStAc">开</small></button>
+                    <button class="cabin-tile" data-cabin-cmd="tempDown"><span>温度 −</span><small id="cabStTempD">25°</small></button>
+                    <button class="cabin-tile" data-cabin-cmd="tempUp"><span>温度 +</span><small id="cabStTempU">25°</small></button>
+                    <button class="cabin-tile" data-cabin-cmd="fanDown"><span>风速 −</span><small id="cabStFanD">3 档</small></button>
+                    <button class="cabin-tile" data-cabin-cmd="fanUp"><span>风速 +</span><small id="cabStFanU">3 档</small></button>
+                    <button class="cabin-tile" data-cabin-cmd="purify"><span>空气净化</span><small id="cabStPurify">关</small></button>
+                  </div>
+                </div>
+                <div class="cabin-card">
+                  <div class="cabin-card-head"><strong>座椅与方向盘</strong><span>主副驾高频舒适控制</span></div>
+                  <div class="cabin-tile-row">
+                    <button class="cabin-tile" data-cabin-cmd="seat-driver"><span>主驾加热</span><small id="cabStSeatD">关</small></button>
+                    <button class="cabin-tile" data-cabin-cmd="seat-passenger"><span>副驾加热</span><small id="cabStSeatP">关</small></button>
+                    <button class="cabin-tile" data-cabin-cmd="cool-driver"><span>主驾通风</span><small id="cabStCoolD">关</small></button>
+                    <button class="cabin-tile" data-cabin-cmd="cool-passenger"><span>副驾通风</span><small id="cabStCoolP">关</small></button>
+                    <button class="cabin-tile" data-cabin-cmd="steering"><span>方向盘加热</span><small id="cabStSteer">关</small></button>
+                    <button class="cabin-tile" data-cabin-cmd="interior"><span>车内照明</span><small id="cabStInterior">关</small></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右侧半透明玻璃拟态座舱面板（点击右上“座舱面板”展开/收起，默认收起以完整展示整车与夕阳地平线） -->
+        <aside class="hero-side" id="heroSide">
+          <div class="seg-tabs" id="heroSideTabs">
+            <button class="seg-tab is-active" data-hero-tab="status">座舱状态</button>
+            <button class="seg-tab" data-hero-tab="voice">语音执行</button>
+            <button class="seg-tab" data-hero-tab="profile">画像方案</button>
+          </div>
+
+          <!-- 分段 1：车身状态 + 空气 + 迷你音乐 -->
+          <div class="hero-side-pane is-active" id="hero-pane-status">
+            <div class="hero-card" id="heroStatusCard">
+              <div class="hero-card-head"><strong>车身状态</strong><span class="hero-card-hint">点击左侧 3D 车模可联动</span></div>
+              <ul class="hero-rows">
+                <li><span>空调</span><b id="heroAc">未开启</b><em id="heroAcTag">22°C 目标</em></li>
+                <li><span>座椅加热</span><b id="heroSeat">未开启</b><em id="heroSeatTag">5 座独立</em></li>
+                <li><span>车窗</span><b id="heroWin">四门关闭</b><em id="heroWinTag">正常</em></li>
+                <li><span>车灯</span><b id="heroLight">前后灯关闭</b><em id="heroLightTag">已关闭</em></li>
+                <li><span>空气净化</span><b id="heroAir">未开启</b><em id="heroAirTag">内循环</em></li>
+                <li><span>方向盘加热</span><b id="heroSteer">未开启</b><em id="heroSteerTag">关闭</em></li>
+              </ul>
+            </div>
+
+            <div class="hero-card" id="heroAirCard">
+              <div class="hero-card-head"><strong>车内空气</strong><span class="hero-card-hint">实时</span></div>
+              <div class="air-grid">
+                <div class="air-cell"><span>车内 PM2.5</span><b id="heroPmIn">68</b></div>
+                <div class="air-cell"><span>车外 PM2.5</span><b id="heroPmOut">68</b></div>
+                <div class="air-cell"><span>车内温度</span><b id="heroAirTemp">25°</b></div>
+                <div class="air-cell"><span>CO₂</span><b id="heroCo2">850</b></div>
+              </div>
+            </div>
+
+            <div class="hero-card" id="heroMusicCard">
+              <div class="hero-card-head"><strong>正在播放</strong><span class="hero-card-hint">旋律版</span></div>
+              <div class="hero-music">
+                <div class="hero-music-cover" id="heroMusicCover">孤</div>
+                <div class="hero-music-info"><strong id="heroMusicTitle">孤勇者</strong><span id="heroMusicState">未在播放 · 音量 50</span></div>
+                <div class="hero-music-btns">
+                  <button id="heroMusicPrev" title="上一首" aria-label="上一首"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6v12L8 12z"/><path d="M6 6v12"/></svg></button>
+                  <button id="heroMusicPlay" title="播放 / 暂停" aria-label="播放暂停">▶</button>
+                  <button id="heroMusicNext" title="下一首" aria-label="下一首"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v12l10-6z"/><path d="M18 6v12"/></svg></button>
+                </div>
+              </div>
+              <button class="link-btn hero-music-open" id="heroMusicOpen">打开音乐页</button>
+            </div>
+          </div>
+
+          <!-- 分段 2：语音交互 + 执行中心 -->
+          <div class="hero-side-pane" id="hero-pane-voice">
+            <div class="voice-dock" id="voiceDock">
+              <div class="voice-dock-wave"><canvas class="voice-wave" id="waveCanvas" width="320" height="80"></canvas></div>
+              <div class="voice-dock-main">
+                <button class="voice-dock-mic" id="micBtn" title="语音输入" aria-label="语音输入">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+                </button>
+                <div class="voice-dock-text">
+                  <div class="voice-status" id="voiceStatus">点一下直接说话，或在 AI 助手里打字</div>
+                  <div class="voice-progress" id="voiceProgress"></div>
+                </div>
+                <select class="voice-select-pill" id="personaSel" title="语音人设">
+                  <option>聊愈师</option><option>领航员</option><option>行动派</option>
+                </select>
+              </div>
+            </div>
+
+            <aside class="exec-center" id="execCenter" title="执行中心：当前任务与执行轨迹">
+              <div class="exec-head"><strong>执行中心</strong><span class="exec-run" id="execRun">运行中</span></div>
+              <div class="exec-row"><span class="exec-label">当前任务</span><span class="exec-task" id="execTask">等待用户指令</span></div>
+              <div class="exec-label" id="execTraceLabel">执行轨迹</div>
+              <ol class="exec-trace" id="execTrace"><li>用户输入 → 等待指令</li></ol>
+              <div class="exec-label" id="execToolsLabel">工具状态</div>
+              <div class="exec-tools" id="execTools">
+                <span>空调 <b id="toolAc">就绪</b></span><span>座椅 <b id="toolSeat">就绪</b></span><span>车窗 <b id="toolWin">就绪</b></span><span>导航 <b id="toolNav">就绪</b></span><span>音乐 <b id="toolMusic">就绪</b></span>
+              </div>
+              <div class="exec-token" id="execToken">Token 本次 0 / 200,000</div>
+            </aside>
+          </div>
+
+          <!-- 分段 3：人物画像 + 省电方案 -->
+          <div class="hero-side-pane" id="hero-pane-profile">
+            <div class="persona-panel" id="personaPanel" title="点开看记忆 / 人物画像">
+              <div class="persona-head"><span>人物画像</span><button class="link-btn" id="personaMore">查看记忆</button></div>
+              <div class="persona-lines" id="personaLines"></div>
+              <div class="persona-note" id="personaNote">三套方案会按这个画像调</div>
+            </div>
+
+            <div class="hero-card" id="heroPlanCard">
+              <div class="hero-card-head"><strong>省电方案</strong><span class="hero-card-hint" id="heroPlanHint">按当前 72% 电量</span></div>
+              <ul class="plan-bars">
+                <li><span>座椅加热</span><span class="plan-bar"><span style="width:38%"></span></span><b>0.08</b></li>
+                <li><span>方向盘</span><span class="plan-bar"><span style="width:24%"></span></span><b>0.05</b></li>
+                <li><span>空调低风</span><span class="plan-bar"><span style="width:60%"></span></span><b>0.15</b></li>
+              </ul>
+              <div class="plan-total"><span>合计功率</span><b>0.28 kW</b><span>预计续航</span><b id="heroPlanRange">253 km</b></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ===== 视图 2：导航屏 ===== -->
+    <section class="screen-view" id="view-nav">
+      <div class="nav-view">
+        <div class="nav-head">
+          <strong>导航</strong>
+          <span class="hint">规划好的路线画在这里，策略可随时切换</span>
+          <button class="link-btn" id="navToMain">返回座舱</button>
+        </div>
+        <section class="map-panel" id="mapPanel">
+          <div class="map-field">
+            <svg id="mapSvg" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice">
+              <rect width="800" height="560" fill="#111111"/>
+              <g stroke="#1F1F1F" stroke-width="14">
+                <line x1="0" y1="120" x2="800" y2="100"/><line x1="0" y1="300" x2="800" y2="320"/>
+                <line x1="0" y1="460" x2="800" y2="440"/><line x1="180" y1="0" x2="160" y2="560"/>
+                <line x1="420" y1="0" x2="440" y2="560"/><line x1="640" y1="0" x2="620" y2="560"/>
+              </g>
+              <g stroke="#1A1A1A" stroke-width="6">
+                <line x1="0" y1="200" x2="800" y2="210"/><line x1="0" y1="390" x2="800" y2="380"/>
+                <line x1="300" y1="0" x2="290" y2="560"/><line x1="540" y1="0" x2="550" y2="560"/>
+              </g>
+              <g font-size="13" fill="#737373">
+                <text x="95" y="110">长江中路</text><text x="95" y="290">南一环路</text>
+                <text x="250" y="40">合作化南路</text><text x="480" y="40">金寨路</text>
+              </g>
+              <path id="routePath" d="M120 470 C 220 430, 300 380, 380 320 S 560 220, 660 140" fill="none" stroke="#3E6AE1" stroke-width="7" stroke-linecap="round"/>
+              <g id="vehiclePuck" transform="translate(120,470)"><circle r="9" fill="#3E6AE1" stroke="#F2F2F2" stroke-width="2.5"/></g>
+              <g id="destPin" transform="translate(660,140)"><circle r="8" fill="#E5484D" stroke="#F2F2F2" stroke-width="2.5"/><text x="14" y="5" font-size="13" fill="#F2F2F2" font-weight="700">合肥南站</text></g>
+              <g font-size="12" fill="#A3A3A3">
+                <circle cx="420" cy="300" r="4.5" fill="#A3A3A3"/><text x="430" y="304">合肥大学</text>
+                <circle cx="300" cy="200" r="4.5" fill="#A3A3A3"/><text x="310" y="204">大众智能电动汽车中心</text>
+              </g>
+            </svg>
+          </div>
+          <div id="amapMap" hidden></div>
+          <div class="route-card" id="routeCard" hidden>
+            <div class="route-stage-label" id="routeStage">AI 已为你规划路线</div>
+            <div class="route-destination-title" id="routeDest">合肥南站</div>
+            <div class="route-meter"><strong id="routeDist">12</strong><span>公里</span><span id="routeMin">· 约 25 分钟</span></div>
+            <div class="route-eta" id="routeEta"></div>
+            <div class="route-waypoints" id="routeWay">途经：—</div>
+            <div class="route-progress"><span></span></div>
+            <div class="route-meta"><span id="routeStrategy">已选策略：智能推荐</span><button class="link-btn" id="routeFull">查看全程</button></div>
+          </div>
+          <div class="nav-ai-strip" id="navStrip" hidden><span class="nav-ai-dot"></span><strong>AI</strong> 已规划路线 <span id="navStripMin">25 分钟</span></div>
+          <div class="map-bottom-bar">
+            <div class="map-bottom-left">
+              <button class="map-fab" id="mapCenter" title="回到本车">本车</button>
+              <button class="map-overview-btn" id="mapOverview">全览</button>
+            </div>
+            <div class="strategy-bar" id="strategyBar">
+              <button class="strategy-chip active" data-strategy="智能推荐">智能推荐</button>
+              <button class="strategy-chip" data-strategy="高速优先">高速优先</button>
+              <button class="strategy-chip" data-strategy="不走高速">不走高速</button>
+              <button class="strategy-chip" data-strategy="躲避拥堵">躲避拥堵</button>
+              <button class="strategy-chip" data-strategy="少收费">少收费</button>
+              <button class="strategy-chip" data-strategy="大路优先">大路优先</button>
+              <button class="strategy-chip" data-strategy="时间优先">时间优先</button>
+            </div>
+          </div>
+          <div class="map-watermark">高德地图 © 2026 AutoNavi · <span id="mapSource">地图示意</span></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===== 视图 3：AI 助手 / 聊天屏 ===== -->
+    <section class="screen-view" id="view-chat">
+      <div class="chat-panel">
+        <div class="chat-head">
+          <div class="chat-head-left">
+            <div class="pet" id="chatPet" data-state="idle" title="小助手状态：点一下打招呼">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="4"/><line x1="12" y1="3" x2="12" y2="7"/><circle cx="9.5" cy="12.5" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="12.5" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16h5"/></svg>
+            </div>
+            <strong>AI 助手</strong>
+            <span class="chat-persona" id="chatPersona">画像：—</span>
+            <span class="path-badge" title="车控指令本地先行，不调大模型">车控本地直执</span>
+            <span class="path-badge slow" title="规划、搜索等多步任务会显示进度">多步任务实时进度</span>
+            <span class="chat-rounds" id="chatRounds">记忆 0 轮</span>
+          </div>
+          <button class="link-btn" id="chatToMain">返回座舱</button>
+        </div>
+        <div class="key-banner" id="keyBanner" hidden>
+          <span>还没填 API Key，当前使用本地规则回答；配置后可使用大模型</span>
+          <button id="keyBannerGo">去填 Key</button>
+        </div>
+        <div class="quick-chips" id="quickChips" title="快捷指令：点一下直接发">
+          <button data-quick="打开前车灯，关闭后车灯，打开主驾车窗，打开座椅加热">一次办四件事</button>
+          <button data-quick="去合肥南站帮我规划一下">规划四维方案</button>
+          <button data-quick="三电状态怎么样">三电状态</button>
+          <button data-quick="打开空调并调到24度">空调 24°C</button>
+          <button data-quick="从合肥去东北温差大，怎么保护电池？">合肥→东北跨温区护航</button>
+          <button data-quick="今天零下 2 度，去新桥机场怎么走最稳还不伤电池？">零下2°C护电池规划</button>
+          <button data-quick="帮我体检一下电池健不健康，压差和温度正常吗？">BMS电化学体检</button>
+          <button data-quick="为什么今天续航掉得比平时快？">掉电原因拆解</button>
+        </div>
+        <div class="tool-strip" id="toolStrip" hidden></div>
+        <div class="chat-log" id="chatLog"></div>
+        <div class="plan-cards" id="planCards" hidden></div>
+        <div class="chat-input-row">
+          <input id="chatInput" type="text" placeholder="说点什么：去合肥南站帮我规划一下 / 把空调调到22度 / 播放孤勇者…" autocomplete="off">
+          <label class="tts-check"><input type="checkbox" id="ttsCheck"> 语音播报</label>
+          <button class="stop-btn" id="chatStopBtn" title="停止播报 / 打断">停止播报</button>
+          <button class="send-btn" id="sendBtn">发送</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 视图 4：设置屏（4 个二级分段标签） ===== -->
+    <section class="screen-view" id="view-settings">
+      <div class="settings-panel">
+        <div class="settings-tabs" id="settingsTabs">
+          <button class="tab-btn is-active" data-tab="persona">个性化</button>
+          <button class="tab-btn" data-tab="skills">技能</button>
+          <button class="tab-btn" data-tab="memory">记忆</button>
+          <button class="tab-btn" data-tab="api">接口</button>
+        </div>
+        <div class="tab-page is-active" id="tab-persona">
+          <div class="setting-section"><h3 class="section-title">语音人设</h3>
+            <div class="persona-grid">
+              <button class="persona-card" data-persona="聊愈师"><strong>聊愈师</strong><span>温柔陪聊，慢慢说</span></button>
+              <button class="persona-card" data-persona="领航员"><strong>领航员</strong><span>导航、路况优先报</span></button>
+              <button class="persona-card" data-persona="行动派"><strong>行动派</strong><span>少废话，直接办</span></button>
+            </div>
+          </div>
+          <div class="setting-section" id="voiceSettings"><h3 class="section-title">语音（输入与播报）</h3>
+            <p class="hint">语音输入走浏览器语音识别（Chrome / Edge，普通话连续识别），播报走浏览器语音合成；实时连续对话需百炼 Key，当前由浏览器语音 + 文本大模型兜底。</p>
+            <div class="voice-checks">
+              <label class="voice-check"><input type="checkbox" id="voiceInputEnabled" checked> 语音输入（点麦克风说话）</label>
+              <label class="voice-check"><input type="checkbox" id="voiceSpeakEnabled" checked> 语音播报（答完读出来）</label>
+            </div>
+            <div class="voice-sliders">
+              <label>语速 <input type="range" id="voiceRate" min="0.5" max="1.5" step="0.1" value="1"> <b id="voiceRateVal">1.0</b></label>
+              <label>播报音量 <input type="range" id="voiceVolume" min="0" max="1" step="0.1" value="1"> <b id="voiceVolumeVal">1.0</b></label>
+              <label>输入设备 <select id="micDeviceSelect" class="mic-device-select"><option value="">系统默认麦克风（自动优选）</option></select> <button type="button" id="refreshMicBtn" class="mic-refresh-btn">刷新设备</button></label>
+            </div>
+            <div class="btn-row">
+              <button id="voiceTestBtn">测试语音</button>
+              <span id="voiceTestStatus" class="test-result">点一下读一句“你好，我是座舱助手”。</span>
+            </div>
+            <div class="voice-support" id="voiceSupportStatus">正在检查浏览器语音支持…</div>
+          </div>
+          <div class="setting-section"><h3 class="section-title">播报音色（浏览器 TTS）</h3>
+            <div class="voice-grid" id="voiceGrid">
+              <button class="voice-card is-selected" data-voice="default"><strong>默认</strong><small>系统中文语音</small></button>
+              <button class="voice-card" data-voice="female"><strong>女声</strong><small>偏柔和</small></button>
+              <button class="voice-card" data-voice="male"><strong>男声</strong><small>偏沉稳</small></button>
+            </div>
+          </div>
+          <div class="setting-section"><h3 class="section-title">唤醒音区（四音区）</h3>
+            <div class="wake-grid" id="wakeGrid">
+              <button class="wake-btn is-selected" data-zone="主驾">主驾</button>
+              <button class="wake-btn" data-zone="副驾">副驾</button>
+              <button class="wake-btn" data-zone="左后">左后</button>
+              <button class="wake-btn" data-zone="右后">右后</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-page" id="tab-skills">
+          <div class="setting-section"><h3 class="section-title">内置技能</h3>
+            <div class="builtin-grid">
+              <div class="skill-card"><strong>领航员</strong><span>导航 · 多途经点一次规划</span></div>
+              <div class="skill-card"><strong>音乐大师</strong><span>点歌 · 孤勇者等 4 首旋律</span></div>
+              <div class="skill-card"><strong>车控管家</strong><span>空调 · 车窗 · 车灯 · 净化</span></div>
+              <div class="skill-card" data-quick="打开闪购"><strong>闪购达人</strong><span>车载好物 · 演示下单，不产生真实订单</span></div>
+            </div>
+          </div>
+          <div class="setting-section"><h3 class="section-title">我的自定义技能</h3>
+            <div class="skill-create">
+              <input id="skillName" type="text" placeholder="技能名，如：下班回家">
+              <input id="skillTrigger" type="text" placeholder="触发语，如：我要回家了">
+              <button id="skillAdd">创建技能</button>
+            </div>
+            <div class="custom-skills" id="customSkills"></div>
+            <p class="hint">自定义技能保存在本机浏览器，说出触发语时自动触发。</p>
+          </div>
+        </div>
+
+        <div class="tab-page" id="tab-memory">
+          <div class="setting-section"><h3 class="section-title">记忆（50 轮滚动保留）</h3>
+            <div class="profile-facts" id="profileFacts"></div>
+            <p class="memory-line" id="memoryLine">记忆 0 轮 · 事实：未记录</p>
+            <div class="mem-facts" id="memFacts"></div>
+            <div class="memory-scroll" id="memoryList"><p class="hint">最近的对话轮次与偏好事实将列在这里。</p></div>
+          </div>
+        </div>
+
+        <div class="tab-page" id="tab-api">
+          <div class="setting-section"><h3 class="section-title">大模型接口（OpenAI 兼容）</h3>
+            <div class="preset-row" id="presetRow">
+              <button data-preset="deepseek">DeepSeek</button>
+              <button data-preset="dashscope">DashScope</button>
+              <button data-preset="openai">OpenAI GPT</button>
+              <button data-preset="gemini">Google Gemini</button>
+              <button data-preset="relay">Codex · 中转站</button>
+              <button data-preset="custom">自定义</button>
+            </div>
+            <div class="form-grid">
+              <label>Base URL <input id="llmBase" type="text" placeholder="https://api.deepseek.com/v1"></label>
+              <label>Key（仅存本机浏览器，掩码显示） <input id="llmKey" type="password" placeholder="sk-…"></label>
+              <label>模型名 <input id="llmModel" type="text" placeholder="deepseek-chat"></label>
+            </div>
+            <p class="hint">快模型建议：优先选 Gemini 2.0 Flash 或 DeepSeek。</p>
+            <p class="hint">车控、规划、天气与多意图本地直接执行（0 次大模型调用）；复杂对话走流式大模型。</p>
+            <div class="btn-row">
+              <button id="saveLlmSettings">保存大模型设置</button>
+              <button id="fetchModels">按 Key 取默认模型</button>
+              <button id="testLlm">测试连通</button>
+              <span id="testResult" class="test-result">没填 Key 时用内置方式回答。</span>
+            </div>
+          </div>
+          <div class="setting-section"><h3 class="section-title">高德导航（Web Service Key）</h3>
+            <div class="form-grid">
+              <label>高德 Web Service Key <input id="amapKey" type="password" placeholder="不填也可以用内置地点/路线"></label>
+              <label>测试目的地 <input id="amapTestDestination" value="北京" placeholder="如北京、深圳或具体地址"></label>
+            </div>
+            <p class="hint">用于全国地理编码与驾车路线；未配置或加载失败时自动使用内置路线与示意底图。</p>
+            <div class="btn-row">
+              <button id="saveAmapSettings">保存高德设置</button>
+              <button id="testAmap">测试路线</button>
+              <span id="amapTestResult" class="test-result">没填 Key 时用内置地点/路线。</span>
+            </div>
+          </div>
+          <div class="setting-section"><h3 class="section-title">实时搜索（四层）</h3>
+            <div class="form-grid">
+              <label>Tavily Key <input id="tavilyKey" type="password" placeholder="不填也可以搜公开资料"></label>
+            </div>
+            <p class="hint">配置 Tavily Key 后可搜最新消息；未配置时自动降级公开资料层。</p>
+            <div class="btn-row">
+              <button id="saveTavilySettings">保存搜索设置</button>
+              <button id="testTavily">测试连通</button>
+              <span id="tavilyTestResult" class="test-result">没填 Key 时搜公开资料。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 视图 5：三电与电化学协同中枢（3 个二级分段子页） ===== -->
+    <section class="screen-view" id="view-ev">
+      <div class="ev-panel">
+        <div class="ev-head">
+          <strong>三电与电化学协同中枢</strong>
+          <div class="ev-subtabs" id="evSubTabs">
+            <button class="ev-subtab is-active" data-ev-tab="overview">三电与温窗</button>
+            <button class="ev-subtab" data-ev-tab="control">自主电池决策舱</button>
+            <button class="ev-subtab" data-ev-tab="climate">跨温区与体检</button>
+          </div>
+          <button class="link-btn" id="evToMain">返回座舱</button>
+        </div>
+
+        <!-- 子页 1：工况实验 + 温窗 + 三电核心三联卡 -->
+        <div class="ev-subview is-active" id="ev-sub-overview">
+          <div class="ev-lab-bar" id="evLabBar">
+            <div class="ev-lab-group">
+              <span class="ev-lab-label">实车工况</span>
+              <button class="ev-chip is-active" data-env="normal">常温 24°C</button>
+              <button class="ev-chip" data-env="winter">寒冬 -2°C</button>
+              <button class="ev-chip" data-env="summer">盛夏 42°C</button>
+            </div>
+            <div class="ev-lab-group">
+              <span class="ev-lab-label">正极体系</span>
+              <button class="ev-chip is-active" data-chem="NCM">三元锂 NCM</button>
+              <button class="ev-chip" data-chem="LFP">磷酸铁锂 LFP</button>
+              <button class="ev-chip" id="evPreheatBtn">开启快充预热</button>
+              <button class="ev-chip" id="evDiagBtn">电化学体检</button>
+            </div>
+          </div>
+
+          <div class="ev-window-card" id="evTempWindow">
+            <div class="ev-window-top">
+              <span>电芯活性温窗标尺（当前 <b id="evCellTempHero">24°C</b> · 环境 <b id="evAmbientTemp">18°C</b>）</span>
+              <span class="ev-zone-badge is-optimal" id="evTempZoneBadge">黄金活性温窗 (20–35°C)</span>
+            </div>
+            <div class="ev-window-track">
+              <span class="ev-zone z-cold">&lt;10°C 析锂警戒</span>
+              <span class="ev-zone z-cool">10–20°C</span>
+              <span class="ev-zone z-opt">20–35°C 黄金温窗</span>
+              <span class="ev-zone z-hot">&gt;35°C 高温老化</span>
+              <i class="ev-window-pin" id="evTempPointer" style="left:60%"></i>
+            </div>
+            <div class="ev-window-sub" id="evRangeGapNote">当前处于 20–35°C 黄金温窗，表显与电化学真实续航高度一致。</div>
+          </div>
+
+          <div class="ev-grid">
+            <div class="ev-card">
+              <h4>电池与电化学 (<span id="evChemTag">三元锂 NCM</span>)</h4>
+              <div class="ev-big"><span id="evSoc">72%</span> <small>表显 <b id="evRange">280 km</b> / 真实 <b id="evRealRange">250 km</b></small></div>
+              <div class="ev-bar"><span id="evSocBar" style="width:72%"></span></div>
+              <ul class="ev-rows">
+                <li>SOH / 充电上限 <b><span id="evHealth">96%</span> · 上限 <span id="evChargeLim">80%</span></b></li>
+                <li>电芯温度 <b id="evTemp">24°C</b></li>
+                <li>OCV / 端电压 <b><span id="evOcv">395.7 V</span> / <span id="evVolt">391.9 V</span></b></li>
+                <li>斜率 / 直流内阻 <b><span id="evSlope">8.22 mV/%</span> · <span id="evRint">88.7 mΩ</span> (<span id="evRratio">1.14x</span>)</b></li>
+                <li>快充 20→80% / 80→100% <b><span id="evCcEta">19 分钟</span> / <span id="evCvEta">27 分钟</span></b></li>
+                <li>慢充 / 功率 / 预计 <b><span id="evChargeState">未充电</span> · <span id="evChargePower">—</span> · <span id="evChargeEta">—</span></b></li>
+              </ul>
+              <button class="ev-btn" id="evChargeBtn">开始充电</button>
+            </div>
+            <div class="ev-card">
+              <h4>电机与放电倍率</h4>
+              <div class="ev-big"><span id="evPower">0.6 kW</span> <small>倍率 <b id="evCrate">0.32C</b></small></div>
+              <ul class="ev-rows">
+                <li>驱动模式 <b id="evMode">舒适</b></li>
+                <li>扭矩 / 峰值功率 <b><span id="evTorque">310 N·m</span> / <span id="evPeak">150 kW</span></b></li>
+                <li>焦耳极化热损 (I²R) <b id="evPolLoss">0.15 kW</b></li>
+                <li>低温容量保持率 <b id="evCapRet">100%</b></li>
+                <li>护电池场景 <b id="evSceneLabel">日常通勤护航</b></li>
+              </ul>
+              <div class="ev-modes">
+                <button data-mode="舒适">舒适</button><button data-mode="经济">经济</button><button data-mode="运动">运动</button>
+              </div>
+            </div>
+            <div class="ev-card">
+              <h4>电控、热管理与防析锂</h4>
+              <div class="ev-big"><span id="evCons">13.2 kWh/100km</span></div>
+              <ul class="ev-rows">
+                <li>电化学真实电耗 <b id="evRealCons">14.8 kWh/100km</b></li>
+                <li>能量回收 / 安全上限 <b><span id="evRegen">2 档</span>（≤<span id="evSafeRegen">3</span> 档）</b></li>
+                <li>析锂风险 / 回充上限 <b><span id="evPlatingRisk">低</span> · <span id="evSafeChg">53.2 kW</span></b></li>
+                <li>热管理策略 <b id="evThermal">恒温</b></li>
+                <li>空调 / 附件 / 整车 <b><span id="evAcPower">1.1 kW</span> · <span id="evAccessory">1.25 kW</span> · <span id="evLiveKw">1.5 kW</span></b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 子页 2：用户自主电池决策舱 + 护电池场景 -->
+        <div class="ev-subview" id="ev-sub-control">
+          <div class="ev-user-ctrl" id="evUserControlCard">
+            <div class="ev-ctrl-head">
+              <strong>用户自主电池决策舱</strong>
+              <span class="hint">按出行需求自主定制充电上限、动能回收与热管理分配</span>
+            </div>
+            <div class="ev-demand-row" id="evDemandRow">
+              <button data-demand="emergency_long_range">紧急长续航 / 应急用电</button>
+              <button data-demand="emergency_eco">省电优先</button>
+              <button data-demand="comfort_priority">舒适优先</button>
+              <button data-demand="daily" class="is-active">寿命护航</button>
+              <button data-demand="cross_climate">跨温区长途护航</button>
+            </div>
+            <div class="ev-tuner-grid">
+              <div class="ev-tuner-item">
+                <div class="ev-tuner-top"><span>充电截止上限</span><b id="evLimitVal">80%</b></div>
+                <input type="range" id="evLimitRange" min="60" max="100" step="5" value="80">
+                <div class="ev-tuner-ticks"><span>60% 长停</span><span>80% NCM护寿</span><span>90% LFP日常</span><span>100% 紧急</span></div>
+              </div>
+              <div class="ev-tuner-item">
+                <div class="ev-tuner-top"><span>动能回收力度</span><b id="evRegenSelVal">2 档</b></div>
+                <div class="ev-seg-row" id="evRegenBar">
+                  <button data-regen-set="0">0档 关闭</button>
+                  <button data-regen-set="1">1档 温和</button>
+                  <button data-regen-set="2" class="is-active">2档 标准</button>
+                  <button data-regen-set="3">3档 强回收</button>
+                </div>
+              </div>
+              <div class="ev-tuner-item">
+                <div class="ev-tuner-top"><span>电池-座舱热管理分配</span><b id="evThermalSelVal">自动恒温</b></div>
+                <div class="ev-seg-row" id="evThermalBar">
+                  <button data-thermal-mode="自动恒温" class="is-active">自动恒温</button>
+                  <button data-thermal-mode="电驱余热回收">电驱余热回收</button>
+                  <button data-thermal-mode="优先保电池预热">优先保电池预热</button>
+                  <button data-thermal-mode="主动液冷降温">主动液冷降温</button>
+                </div>
+              </div>
+              <div class="ev-tuner-item">
+                <div class="ev-tuner-top"><span>应急用电 / 临时满电长续航</span><b id="evV2lState">未开启</b></div>
+                <button class="ev-v2l-btn" id="evV2lBtn">开启应急长续航 / V2L 外放电就绪</button>
+              </div>
+            </div>
+            <div class="ev-ctrl-feedback" id="evControlFeedback">拖动滑块或切换策略，车机将实时联动 BMS 并给出续航与寿命反馈。</div>
+          </div>
+
+          <div class="ev-scenes" id="evSceneBar">
+            <strong class="ev-plans-title">个性化电化学场景</strong>
+            <div class="ev-scenes-btns">
+              <button data-scene="日常通勤护航">日常通勤护航</button>
+              <button data-scene="极寒防析锂">极寒防析锂护航</button>
+              <button data-scene="长途高效补能">长途高效补能</button>
+              <button data-scene="极限保底省电">极限保底省电</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 子页 3：跨温区推演 + BMS 体检 + 四维出行方案 -->
+        <div class="ev-subview" id="ev-sub-climate">
+          <div class="ev-cc-card" id="evCrossClimateCard">
+            <div class="ev-cc-head">
+              <strong>跨温区长途电池守护：合肥 (18°C) → 东北严寒 (-12°C)</strong>
+              <span class="hint">全程温差 30°C，点选路段查看四级热协同</span>
+            </div>
+            <div class="ev-cc-stages" id="evCcStages">
+              <button class="ev-cc-stage is-active" data-stage="hefei"><b>1. 合肥出发</b><span>18°C → 电芯 24°C</span></button>
+              <button class="ev-cc-stage" data-stage="xuzhou"><b>2. 徐州/鲁南</b><span>6°C → 余热稳 19°C</span></button>
+              <button class="ev-cc-stage" data-stage="beijing"><b>3. 京津寒区</b><span>-3°C → 让电稳 17°C</span></button>
+              <button class="ev-cc-stage" data-stage="harbin"><b>4. 东北严寒</b><span>-12°C → 热泵稳 16°C</span></button>
+            </div>
+            <div class="ev-cc-compare" id="evCcCompare">
+              <div class="ev-cc-col is-bad">
+                <span>传统沉默 BMS（无车机协同）</span>
+                <b id="evCcSilent">电芯 24°C · 内阻 1.14x · 析锂低</b>
+              </div>
+              <div class="ev-cc-col is-good">
+                <span>本车机热-电主动协同</span>
+                <b id="evCcManaged">电芯 24°C · 内阻 1.14x · 析锂低</b>
+              </div>
+            </div>
+            <p class="ev-cc-detail" id="evCcDetail">蓄热保温出发 + 建议满充校准。</p>
+          </div>
+
+          <div class="ev-diag-card" id="evDiagCard">
+            <div class="ev-diag-head">
+              <strong>BMS 电化学人话体检官</strong>
+              <span id="evConsistencyBadge">压差 ΔV 11 mV · 温差 ΔT 1.4°C（极佳）</span>
+              <span id="evScoreBadge">工况健康分 96 · 低损耗</span>
+            </div>
+            <div class="ev-diag-attr" id="evAttribution">寿命损耗归因：高SOC日历静置 28% · 温度应力 25% · 循环倍率 47%</div>
+            <p class="ev-diag-advice" id="evAdviceText">电芯处于 24°C 黄金活性温窗，日常通勤保持 80% 充电上限即可。</p>
+          </div>
+
+          <div class="ev-plans" id="evPlans">
+            <strong class="ev-plans-title">四维出行方案（去合肥南站剩余续航 · 点一下直接执行）</strong>
+            <div class="ev-plans-btns">
+              <button data-pick="舒适" id="evPickComfort">舒适 218 公里</button>
+              <button data-pick="省电" id="evPickEco">省电 253 公里</button>
+              <button data-pick="健康" id="evPickHealth">健康 251 公里</button>
+              <button data-pick="护电池" id="evPickGuard">护电池 258 公里（极低损耗）</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 视图 6：音乐屏 ===== -->
+    <section class="screen-view" id="view-music">
+      <div class="music-panel">
+        <div class="music-left">
+          <div class="music-source"><span class="music-source-name">本地旋律版 · Web Audio</span></div>
+          <div class="music-cover-wrap"><div class="music-cover" id="musicCover">孤</div></div>
+          <div class="music-info"><div class="music-title" id="musicTitle">孤勇者</div><div class="music-artist" id="musicArtist">未在播放 · 点一首试试</div></div>
+          <div class="music-progress-bar" id="musicBar"><div class="music-progress-fill" id="musicFill"></div><div class="music-progress-thumb" id="musicThumb"></div></div>
+          <div class="music-time"><span id="musicCur">0:00</span><span id="musicTot">3:00</span></div>
+          <div class="music-controls">
+            <button class="music-ctrl-btn small" id="musicPrev" title="上一首" aria-label="上一首"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6v12L8 12z"/><path d="M6 6v12"/></svg></button>
+            <button class="music-ctrl-btn" id="musicPlay" title="播放 / 暂停" aria-label="播放暂停">▶</button>
+            <button class="music-ctrl-btn small" id="musicNext" title="下一首" aria-label="下一首"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v12l10-6z"/><path d="M18 6v12"/></svg></button>
+          </div>
+        </div>
+        <div class="music-right">
+          <div class="music-list-header"><span class="music-list-title">歌单</span><span class="music-list-count" id="musicCount">4 首</span></div>
+          <div id="musicList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 视图 7：四音区模拟器 ===== -->
+    <section class="screen-view" id="view-multi-zone">
+      <div class="multi-zone-panel">
+        <div class="multi-zone-heading">
+          <div><small>FOUR-ZONE SIMULATOR</small><h2>四音区模拟器</h2></div>
+          <span class="zone-connection is-ready" id="zoneConn">四音区就绪</span>
+        </div>
+        <p class="zone-description">每个座位独立输入、独立执行。点击“分别发送”后四路依次执行并同步至车辆状态。</p>
+        <div class="zone-presets">
+          <button data-zone-preset="主驾：把空调调到22度">主驾调温</button>
+          <button data-zone-preset="副驾：播放向云端">副驾点歌</button>
+          <button data-zone-preset="左后：打开车窗">左后开窗</button>
+        </div>
+        <div class="zone-seat-grid" id="zoneGrid"></div>
+        <div class="zone-actions">
+          <button class="zone-send" id="zoneSendAll">分别发送</button>
+          <span class="zone-transcript" id="zoneTranscript"></span>
+        </div>
+        <div class="zone-vehicle-state" id="zoneState">空调 25.0° · 风量 3 档 · 车窗关</div>
+      </div>
+    </section>
+
+    <!-- ===== 视图 8：审计屏 ===== -->
+    <section class="screen-view" id="view-audit">
+      <div class="audit-panel">
+        <div class="audit-head">
+          <strong>审计与评测</strong>
+          <span class="hint">评测适配 / Token 曲线 / 安全门 / 原创点</span>
+          <button class="link-btn" id="auditToMain">返回座舱</button>
+        </div>
+        <div class="audit-grid">
+          <div class="audit-card"><h4>30 轮 Token 曲线</h4><div id="tokenCurve" class="mono">点“加载审计”读取。</div></div>
+          <div class="audit-card"><h4>工具与评测</h4><div id="auditTools" class="mono">工具 57 个（座舱 37 + 新增 19 + 闪购 1）<br>评测入口：POST /api/eval</div></div>
+          <div class="audit-card"><h4>Token 使用统计</h4><div id="tokenUsage" class="mono">还没统计，先去 AI 助手说一句话。</div><div class="token-bar"><span id="tokenBarFill"></span></div></div>
+          <div class="audit-card"><h4>7 道安全门</h4><ol class="gates">
+            <li>低置信度拒绝</li><li>必填值缺失拒绝</li><li>数值夹取 16–30°C</li><li>高风险动作需确认</li><li>确认 30 秒过期</li><li>执行前重查状态</li><li>失败如实上报，不谎报成功</li></ol></div>
+          <div class="audit-card"><h4>原创亮点</h4><ol class="gates">
+            <li>“未开口，已知心”：出发前四维方案</li>
+            <li>能耗 + 空气健康闭环</li>
+            <li>本地优先：车控 0 次大模型调用</li>
+            <li>50 轮记忆 + 事实提取 + 类别召回</li>
+            <li>比赛专属：/api/eval、Token 曲线、审计</li></ol></div>
+        </div>
+        <div class="btn-row"><button id="loadAudit">加载审计</button><button id="exportAudit">导出 audit.json</button></div>
+        <pre id="auditBox" class="audit-box">未加载。</pre>
+      </div>
+    </section>
+
+    <!-- ===== 固定底部 HMI Dock ===== -->
+    <footer class="dock">
+      <div class="dock-side dock-left">
+        <button class="dock-btn is-active" id="dockCar" data-screen="main" title="座舱主页">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14l1.5-4.5A2 2 0 0 1 8.4 8h7.2a2 2 0 0 1 1.9 1.5L19 14M4 14h16v4a1 1 0 0 1-1 1h-1v-2H6v2H5a1 1 0 0 1-1-1v-4z"/></svg>
+        </button>
+        <button class="dock-btn dock-func" id="dockFunc" title="全车控抽屉">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>车控</span>
+        </button>
+        <span class="temperature-control">
+          <button id="tempDown" title="调低 1 度">−</button>
+          <span class="temp" id="dockTemp">25.0°</span>
+          <button id="tempUp" title="调高 1 度">+</button>
+        </span>
+        <button class="dock-btn" id="dockAc" title="开/关空调" aria-label="空调开关">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/></svg>
+        </button>
+      </div>
+      <div class="dock-center-apps">
+        <button class="dock-btn" id="dockNav" data-screen="nav" title="导航"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg><span>导航</span></button>
+        <button class="dock-btn" id="dockChat" data-screen="chat" title="AI 助手"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>AI 助手</span></button>
+        <button class="dock-btn" id="dockEv" data-screen="ev" title="三电系统"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>三电</span></button>
+        <button class="dock-btn" id="dockPhone" title="车载电话"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>电话</span></button>
+        <button class="dock-btn" id="dockZone" data-screen="multi-zone" title="四音区"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>四音区</span></button>
+        <button class="dock-btn" id="dockSettings2" data-screen="settings" title="设置"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg><span>设置</span></button>
+      </div>
+      <div class="dock-side dock-right">
+        <button class="music-capsule" id="musicCapsule" data-screen="music" title="打开音乐">
+          <span class="capsule-play" id="capsulePlay">▶</span>
+          <span class="capsule-title" id="capsuleTitle">孤勇者</span>
+        </button>
+        <button class="dock-btn" id="dockVolume" title="音量" aria-label="音量">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button class="dock-btn voice-trigger" id="dockVoice" title="语音唤醒" aria-label="语音唤醒">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+        </button>
+      </div>
+      <div class="volume-pop" id="volumePop" hidden>
+        <span>音量 <b id="volNum">50</b></span>
+        <input type="range" id="volRange" min="0" max="100" value="50">
+        <button id="volApply">确定</button>
+      </div>
+    </footer>
+
+    <!-- ===== 全局全车控抽屉（7 分组 45 项，零删减） ===== -->
+    <div class="func-drawer" id="funcDrawer" hidden>
+      <div class="func-drawer-head"><strong>全车控制</strong><span class="hint">点击立即生效 · 蓝色为开启 · 点外面或按 Esc 收起</span><button class="func-drawer-close" id="funcDrawerClose">收起</button></div>
+      <svg class="icon-sprite" aria-hidden="true" focusable="false">
+        <symbol id="icon-seat" viewBox="0 0 24 24"><path d="M7 4h3v7l3 2h5v3h-6l-5-3z"/><path d="M5 16v4h14v-3"/></symbol>
+        <symbol id="icon-steering" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M4 10h5l3 2 3-2h5M12 14v7"/></symbol>
+        <symbol id="icon-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M12 10c-1-3 0-6 2-7 3 2 3 5 1 7M14 12c3-1 6 0 7 2-2 3-5 3-7 1M12 14c1 3 0 6-2 7-3-2-3-5-1-7M10 12c-3 1-6 0-7-2 2-3 5-3 7-1"/></symbol>
+        <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></symbol>
+        <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+        <symbol id="icon-drive" viewBox="0 0 24 24"><path d="M5 3h14M5 21h14M12 3v4m0 10v4"/><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-door" viewBox="0 0 24 24"><path d="M6 21V4l12-2v19z"/><circle cx="15" cy="12" r="1"/></symbol>
+        <symbol id="icon-trunk" viewBox="0 0 24 24"><path d="M4 18h16M6 18V9h12v9M7 9l2-5h6l2 5"/><path d="M9 13h6"/></symbol>
+        <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+      </svg>
+      <div class="car-controls func-groups" id="carControls">
+        <section class="func-group func-group-wide" data-group="ac">
+          <div class="func-group-head"><span class="func-group-title">空调</span><span class="func-group-note" id="acGroupNote">25° · 风速 3 档 · 自动循环</span></div>
+          <div class="func-tiles">
+            <button class="car-ctrl-btn drawer-tile" data-cmd="ac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><span class="tile-label">空调</span><span class="ctrl-status" id="stAc">开</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="tempDown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 4v8"/><path d="M8 12l4 4 4-4"/><path d="M5 20h14"/></svg><span class="tile-label">温度−</span><span class="ctrl-status" id="stTempDown">25°</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="tempUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 12V4"/><path d="M8 8l4-4 4 4"/><path d="M5 20h14"/></svg><span class="tile-label">温度+</span><span class="ctrl-status" id="stTempUp">25°</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="fanDown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8c0-2.5 1-4.8 3-5.5 1.6 2 .8 4.5-1 5.5M14.2 12c2.5 0 4.8 1 5.5 3-2 1.6-4.5.8-5.5-1M12 14.2c0 2.5-1 4.8-3 5.5-1.6-2-.8-4.5 1-5.5M9.8 12c-2.5 0-4.8-1-5.5-3 2-1.6 4.5-.8 5.5 1"/></svg><span class="tile-label">风速−</span><span class="ctrl-status" id="stFanDown">3 档</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="fanUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8c0-2.5 1-4.8 3-5.5 1.6 2 .8 4.5-1 5.5M14.2 12c2.5 0 4.8 1 5.5 3-2 1.6-4.5.8-5.5-1M12 14.2c0 2.5-1 4.8-3 5.5-1.6-2-.8-4.5 1-5.5M9.8 12c-2.5 0-4.8-1-5.5-3 2-1.6 4.5-.8 5.5 1"/></svg><span class="tile-label">风速+</span><span class="ctrl-status" id="stFanUp">3 档</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="recirc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 13.6-5.6L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.6 5.6L4 15"/><path d="M4 20v-5h5"/></svg><span class="tile-label">内外循环</span><span class="ctrl-status" id="stRecirc">自动</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="purify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M5 19C5 9 12 4 20 4c0 8-5 15-15 15z"/><path d="M5 19c3-5 7-8 11-10"/></svg><span class="tile-label">空气净化</span><span class="ctrl-status" id="stPurify">关</span></button>
+          </div>
+        </section>
+        <section class="func-group" data-group="light">
+          <div class="func-group-head"><span class="func-group-title">灯光</span></div>
+          <div class="func-tiles">
+            <button class="car-ctrl-btn drawer-tile" data-cmd="frontLight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.5 1.1 1.5 2.1h4c0-1 .8-1.6 1.5-2.1A6 6 0 0 0 12 3z"/></svg><span class="tile-label">前车灯</span><span class="ctrl-status" id="stFrontLight">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="rearLight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.5 1.1 1.5 2.1h4c0-1 .8-1.6 1.5-2.1A6 6 0 0 0 12 3z"/></svg><span class="tile-label">后车灯</span><span class="ctrl-status" id="stRearLight">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="interior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M8 3h8l2 5H6z"/><path d="M12 8v5"/><path d="M8 16h8"/><path d="M10 19h4"/></svg><span class="tile-label">车内灯</span><span class="ctrl-status" id="stInterior">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="drl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg><span class="tile-label">日行灯</span><span class="ctrl-status" id="stDrl">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="fog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 4a5 5 0 0 0-2.8 9.1c.6.5 1.3 1 1.3 1.9h3c0-.9.7-1.4 1.3-1.9A5 5 0 0 0 12 4z"/><path d="M9.5 17.5h5M4 20h3M9 20h3M14 20h3"/></svg><span class="tile-label">雾灯</span><span class="ctrl-status" id="stFog">关</span></button>
+          </div>
+        </section>
+        <section class="func-group" data-group="window">
+          <div class="func-group-head"><span class="func-group-title">车窗</span></div>
+          <div class="func-tiles">
+            <button class="car-ctrl-btn drawer-tile" data-cmd="window-FL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></svg><span class="tile-label">左前窗</span><span class="ctrl-status" id="stWinFL">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="window-FR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></svg><span class="tile-label">右前窗</span><span class="ctrl-status" id="stWinFR">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="window-RL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></svg><span class="tile-label">左后窗</span><span class="ctrl-status" id="stWinRL">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="window-RR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></svg><span class="tile-label">右后窗</span><span class="ctrl-status" id="stWinRR">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="sunroof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><path d="M12 14v-3M9 13l3-3 3 3"/></svg><span class="tile-label">天窗</span><span class="ctrl-status" id="stSunroof">关</span></button>
+          </div>
+        </section>
+        <section class="func-group func-group-wide" data-group="seat">
+          <div class="func-group-head"><span class="func-group-title">座椅</span><span class="func-group-note">加热 0–3 档 · 通风 0–3 档</span></div>
+          <div class="func-subrow"><span class="func-subrow-label">加热</span><div class="func-tiles">
+            <button class="car-ctrl-btn drawer-tile" data-cmd="seat-driver"><svg aria-hidden="true"><use href="#icon-seat"/></svg><span class="tile-label">主驾</span><span class="ctrl-status" id="stSeatDriver">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="seat-passenger"><svg aria-hidden="true"><use href="#icon-seat"/></svg><span class="tile-label">副驾</span><span class="ctrl-status" id="stSeatPassenger">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="seat-rearLeft"><svg aria-hidden="true"><use href="#icon-seat"/></svg><span class="tile-label">左后</span><span class="ctrl-status" id="stSeatRearLeft">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="seat-rearMiddle"><svg aria-hidden="true"><use href="#icon-seat"/></svg><span class="tile-label">中间</span><span class="ctrl-status" id="stSeatRearMiddle">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="seat-rearRight"><svg aria-hidden="true"><use href="#icon-seat"/></svg><span class="tile-label">右后</span><span class="ctrl-status" id="stSeatRearRight">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="steering"><svg aria-hidden="true"><use href="#icon-steering"/></svg><span class="tile-label">方向盘</span><span class="ctrl-status" id="stSteering">关</span></button>
+          </div></div>
+          <div class="func-subrow"><span class="func-subrow-label">通风</span><div class="func-tiles">
+            <button class="car-ctrl-btn drawer-tile" data-cmd="cool-driver"><svg aria-hidden="true"><use href="#icon-fan"/></svg><span class="tile-label">主驾</span><span class="ctrl-status" id="stCoolDriver">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="cool-passenger"><svg aria-hidden="true"><use href="#icon-fan"/></svg><span class="tile-label">副驾</span><span class="ctrl-status" id="stCoolPassenger">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="cool-rearLeft"><svg aria-hidden="true"><use href="#icon-fan"/></svg><span class="tile-label">左后</span><span class="ctrl-status" id="stCoolRearLeft">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="cool-rearMiddle"><svg aria-hidden="true"><use href="#icon-fan"/></svg><span class="tile-label">中间</span><span class="ctrl-status" id="stCoolRearMiddle">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="cool-rearRight"><svg aria-hidden="true"><use href="#icon-fan"/></svg><span class="tile-label">右后</span><span class="ctrl-status" id="stCoolRearRight">关</span></button>
+          </div></div>
+        </section>
+        <section class="func-group" data-group="media">
+          <div class="func-group-head"><span class="func-group-title">多媒体</span></div>
+          <div class="func-tiles">
+            <button class="car-ctrl-btn drawer-tile" data-cmd="volDown"><svg aria-hidden="true"><use href="#icon-volume"/></svg><span class="tile-label">音量−</span><span class="ctrl-status" id="stVolDown">50</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="volUp"><svg aria-hidden="true"><use href="#icon-volume"/></svg><span class="tile-label">音量+</span><span class="ctrl-status" id="stVolUp">50</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="musicPlay"><svg aria-hidden="true"><use href="#icon-music"/></svg><span class="tile-label">播放/暂停</span><span class="ctrl-status" id="stMusicPlay">已暂停</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="musicPrev"><svg aria-hidden="true"><use href="#icon-music"/></svg><span class="tile-label">上一首</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="musicNext"><svg aria-hidden="true"><use href="#icon-music"/></svg><span class="tile-label">下一首</span></button>
+          </div>
+        </section>
+        <section class="func-group" data-group="drive">
+          <div class="func-group-head"><span class="func-group-title">驾驶</span></div>
+          <div class="func-tiles">
+            <button class="car-ctrl-btn drawer-tile" data-cmd="mode-eco"><svg aria-hidden="true"><use href="#icon-drive"/></svg><span class="tile-label">经济</span><span class="ctrl-status" id="stModeEco"></span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="mode-comfort"><svg aria-hidden="true"><use href="#icon-drive"/></svg><span class="tile-label">舒适</span><span class="ctrl-status" id="stModeComfort">当前</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="mode-sport"><svg aria-hidden="true"><use href="#icon-drive"/></svg><span class="tile-label">运动</span><span class="ctrl-status" id="stModeSport"></span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="regen"><svg aria-hidden="true"><use href="#icon-drive"/></svg><span class="tile-label">能量回收</span><span class="ctrl-status" id="stRegen">2 档</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="parking"><svg aria-hidden="true"><use href="#icon-drive"/></svg><span class="tile-label">驻车</span><span class="ctrl-status" id="stParking">未驻车</span></button>
+          </div>
+        </section>
+        <section class="func-group func-group-wide" data-group="door">
+          <div class="func-group-head"><span class="func-group-title">车门</span></div>
+          <div class="func-tiles">
+            <button class="car-ctrl-btn drawer-tile" data-cmd="door-FL"><svg aria-hidden="true"><use href="#icon-door"/></svg><span class="tile-label">左前门</span><span class="ctrl-status" id="stDoorFL">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="door-FR"><svg aria-hidden="true"><use href="#icon-door"/></svg><span class="tile-label">右前门</span><span class="ctrl-status" id="stDoorFR">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="door-RL"><svg aria-hidden="true"><use href="#icon-door"/></svg><span class="tile-label">左后门</span><span class="ctrl-status" id="stDoorRL">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="door-RR"><svg aria-hidden="true"><use href="#icon-door"/></svg><span class="tile-label">右后门</span><span class="ctrl-status" id="stDoorRR">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="trunk"><svg aria-hidden="true"><use href="#icon-trunk"/></svg><span class="tile-label">后备箱</span><span class="ctrl-status" id="stTrunk">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="frunk"><svg aria-hidden="true"><use href="#icon-trunk"/></svg><span class="tile-label">前备箱</span><span class="ctrl-status" id="stFrunk">关</span></button>
+            <button class="car-ctrl-btn drawer-tile" data-cmd="lock"><svg aria-hidden="true"><use href="#icon-lock"/></svg><span class="tile-label">车门锁</span><span class="ctrl-status" id="stLock">未锁</span></button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="cockpit-command-error" id="cmdError" hidden></div>
+  </div>
+</div>
+<script src="/music.js"></script>
+<script src="/app.js"></script>
+<script type="module" src="/car3d.js"></script>
+</body>
+</html>

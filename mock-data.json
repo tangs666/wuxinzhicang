@@ -1,0 +1,737 @@
+{
+ "air": {
+  "co2": 850,
+  "inside_pm25": 68,
+  "inside_pm25_purified": 40,
+  "outside_pm25": 68
+ },
+ "charging_stations": [
+  {
+   "distance_km": 12,
+   "free": 4,
+   "name": "合肥南站充电站"
+  },
+  {
+   "distance_km": 6,
+   "free": 2,
+   "name": "合肥大学充电站"
+  },
+  {
+   "distance_km": 9,
+   "free": 6,
+   "name": "大众中心充电站"
+  }
+ ],
+ "city": "合肥",
+ "destinations": [
+  {
+   "distance_km": 12,
+   "minutes": 25,
+   "name": "合肥南站"
+  },
+  {
+   "distance_km": 38,
+   "minutes": 55,
+   "name": "合肥新桥机场"
+  },
+  {
+   "distance_km": 9,
+   "minutes": 20,
+   "name": "大众智能电动汽车中心"
+  },
+  {
+   "distance_km": 6,
+   "minutes": 15,
+   "name": "合肥大学"
+  },
+  {
+   "distance_km": 3,
+   "minutes": 8,
+   "name": "充电站"
+  },
+  {
+   "distance_km": 15,
+   "minutes": 22,
+   "name": "高速入口"
+  }
+ ],
+ "movies": [
+  "哪吒之魔童闹海",
+  "流浪地球 2",
+  "热辣滚烫"
+ ],
+ "restaurants": [
+  {
+   "distance_m": 500,
+   "name": "老乡鸡",
+   "price": 25
+  },
+  {
+   "distance_m": 800,
+   "name": "肥西老母鸡",
+   "price": 32
+  },
+  {
+   "distance_m": 1200,
+   "name": "徽州小吃",
+   "price": 18
+  },
+  {
+   "distance_m": 1500,
+   "name": "合肥大排档",
+   "price": 45
+  },
+  {
+   "distance_m": 300,
+   "name": "面馆",
+   "price": 15
+  }
+ ],
+ "songs": [
+  "孤勇者",
+  "向云端",
+  "小苹果",
+  "如果爱忘了"
+ ],
+ "trip_plans_hefei_south": {
+  "comfort": {
+   "air": "空调 22 度，内循环",
+   "label": "舒适",
+   "power_kw": 1.2,
+   "remaining_km": 218
+  },
+  "destination": "合肥南站",
+  "eco": {
+   "air": "座椅加热加方向盘加热，空调低风",
+   "label": "省电",
+   "power_kw": 0.28,
+   "remaining_km": 253
+  },
+  "health": {
+   "air": "空气净化开，外循环新风，PM2.5 降到 40",
+   "label": "健康",
+   "power_kw": 0.6,
+   "remaining_km": 251
+  }
+ },
+ "weather": {
+  "advice": "出门带伞，路面湿滑",
+  "city": "合肥",
+  "dayweather": "小雨",
+  "temperature": 18,
+  "wind": "东北风 2 级"
+ },
+ "three_electric": {
+  "battery": {
+   "soc": 72,
+   "range_km": 280,
+   "health": 96,
+   "temp_c": 24,
+   "voltage_v": 375,
+   "charge_limit": 80,
+   "capacity_kwh": 52,
+   "chemistry": "NCM",
+   "env_preset": "normal",
+   "ambient_temp_c": 18,
+   "temp_min_c": 23.4,
+   "temp_max_c": 24.8,
+   "cell_delta_v_mv": 11,
+   "r_int_mohm": 78,
+   "preconditioning": false,
+   "high_soc_park_hours": 6,
+   "scheduled_depart": ""
+  },
+  "motor": {
+   "peak_kw": 150,
+   "torque_nm": 310,
+   "modes": [
+    "舒适",
+    "经济",
+    "运动"
+   ]
+  },
+  "control": {
+   "consumption_kwh_100km": 13.2,
+   "regen_levels": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "thermal_mode": "恒温"
+  },
+  "env_presets": {
+   "normal": {
+    "label": "合肥常温 24°C",
+    "ambient_temp_c": 18,
+    "temp_c": 24,
+    "temp_min_c": 23.4,
+    "temp_max_c": 24.8,
+    "cell_delta_v_mv": 11,
+    "high_soc_park_hours": 6
+   },
+   "winter": {
+    "label": "合肥寒冬 -2°C",
+    "ambient_temp_c": -4,
+    "temp_c": -2,
+    "temp_min_c": -3.2,
+    "temp_max_c": -0.6,
+    "cell_delta_v_mv": 21,
+    "high_soc_park_hours": 6
+   },
+   "summer": {
+    "label": "盛夏暴晒 42°C",
+    "ambient_temp_c": 39,
+    "temp_c": 42,
+    "temp_min_c": 40.2,
+    "temp_max_c": 44.5,
+    "cell_delta_v_mv": 16,
+    "high_soc_park_hours": 38
+   }
+  }
+ },
+ "mock_routes": {
+  "合肥南站": {
+   "origin": "合肥大学",
+   "strategies": {
+    "智能推荐": {
+     "distanceKm": 12,
+     "minutes": 25,
+     "roads": [
+      "翡翠路",
+      "丹霞路",
+      "繁华大道",
+      "包河大道",
+      "龙川路"
+     ],
+     "waypoints": [
+      "丹霞路口",
+      "繁华大道",
+      "包河大道"
+     ],
+     "points": [
+      [
+       120,
+       470
+      ],
+      [
+       230,
+       430
+      ],
+      [
+       340,
+       380
+      ],
+      [
+       460,
+       320
+      ],
+      [
+       560,
+       230
+      ],
+      [
+       660,
+       140
+      ]
+     ]
+    },
+    "高速优先": {
+     "distanceKm": 16,
+     "minutes": 22,
+     "roads": [
+      "翡翠路",
+      "京台高速",
+      "方兴大道",
+      "龙川路"
+     ],
+     "waypoints": [
+      "京台高速入口",
+      "方兴大道"
+     ],
+     "points": [
+      [
+       120,
+       470
+      ],
+      [
+       200,
+       400
+      ],
+      [
+       320,
+       330
+      ],
+      [
+       470,
+       250
+      ],
+      [
+       580,
+       180
+      ],
+      [
+       660,
+       140
+      ]
+     ]
+    },
+    "不走高速": {
+     "distanceKm": 13,
+     "minutes": 30,
+     "roads": [
+      "翡翠路",
+      "繁华大道",
+      "徽州大道",
+      "龙川路"
+     ],
+     "waypoints": [
+      "繁华大道",
+      "徽州大道"
+     ],
+     "points": [
+      [
+       120,
+       470
+      ],
+      [
+       250,
+       440
+      ],
+      [
+       380,
+       400
+      ],
+      [
+       500,
+       300
+      ],
+      [
+       600,
+       210
+      ],
+      [
+       660,
+       140
+      ]
+     ]
+    },
+    "躲避拥堵": {
+     "distanceKm": 14,
+     "minutes": 28,
+     "roads": [
+      "翡翠路",
+      "南二环",
+      "宿松路",
+      "龙川路"
+     ],
+     "waypoints": [
+      "南二环",
+      "宿松路"
+     ],
+     "points": [
+      [
+       120,
+       470
+      ],
+      [
+       220,
+       380
+      ],
+      [
+       360,
+       300
+      ],
+      [
+       480,
+       260
+      ],
+      [
+       590,
+       190
+      ],
+      [
+       660,
+       140
+      ]
+     ]
+    },
+    "少收费": {
+     "distanceKm": 12.5,
+     "minutes": 29,
+     "roads": [
+      "翡翠路",
+      "繁华大道",
+      "庐州大道",
+      "龙川路"
+     ],
+     "waypoints": [
+      "繁华大道",
+      "庐州大道"
+     ],
+     "points": [
+      [
+       120,
+       470
+      ],
+      [
+       240,
+       435
+      ],
+      [
+       370,
+       390
+      ],
+      [
+       490,
+       310
+      ],
+      [
+       595,
+       200
+      ],
+      [
+       660,
+       140
+      ]
+     ]
+    }
+   }
+  },
+  "合肥大学": {
+   "origin": "合肥大学",
+   "strategies": {
+    "智能推荐": {
+     "distanceKm": 9,
+     "minutes": 22,
+     "roads": [
+      "丹霞路",
+      "金寨路",
+      "南一环",
+      "屯溪路"
+     ],
+     "waypoints": [
+      "金寨路",
+      "南一环"
+     ],
+     "points": [
+      [
+       120,
+       470
+      ],
+      [
+       230,
+       420
+      ],
+      [
+       330,
+       360
+      ],
+      [
+       430,
+       300
+      ],
+      [
+       500,
+       255
+      ],
+      [
+       560,
+       220
+      ]
+     ]
+    },
+    "高速优先": {
+     "distanceKm": 12,
+     "minutes": 19,
+     "roads": [
+      "丹霞路",
+      "京台高速",
+      "金寨路高架"
+     ],
+     "waypoints": [
+      "京台高速入口"
+     ],
+     "points": [
+      [
+       120,
+       470
+      ],
+      [
+       210,
+       400
+      ],
+      [
+       330,
+       320
+      ],
+      [
+       450,
+       260
+      ],
+      [
+       520,
+       230
+      ],
+      [
+       560,
+       220
+      ]
+     ]
+    },
+    "不走高速": {
+     "distanceKm": 9.5,
+     "minutes": 26,
+     "roads": [
+      "丹霞路",
+      "翡翠路",
+      "金寨路"
+     ],
+     "waypoints": [
+      "翡翠路",
+      "金寨路"
+     ],
+     "points": [
+      [
+       120,
+       470
+      ],
+      [
+       250,
+       440
+      ],
+      [
+       360,
+       390
+      ],
+      [
+       450,
+       310
+      ],
+      [
+       510,
+       250
+      ],
+      [
+       560,
+       220
+      ]
+     ]
+    },
+    "躲避拥堵": {
+     "distanceKm": 10,
+     "minutes": 24,
+     "roads": [
+      "丹霞路",
+      "南二环",
+      "马鞍山路"
+     ],
+     "waypoints": [
+      "南二环",
+      "马鞍山路"
+     ],
+     "points": [
+      [
+       120,
+       470
+      ],
+      [
+       225,
+       390
+      ],
+      [
+       340,
+       320
+      ],
+      [
+       440,
+       270
+      ],
+      [
+       505,
+       235
+      ],
+      [
+       560,
+       220
+      ]
+     ]
+    },
+    "少收费": {
+     "distanceKm": 9.2,
+     "minutes": 25,
+     "roads": [
+      "丹霞路",
+      "金寨路",
+      "屯溪路"
+     ],
+     "waypoints": [
+      "金寨路"
+     ],
+     "points": [
+      [
+       120,
+       470
+      ],
+      [
+       240,
+       430
+      ],
+      [
+       350,
+       370
+      ],
+      [
+       445,
+       295
+      ],
+      [
+       505,
+       245
+      ],
+      [
+       560,
+       220
+      ]
+     ]
+    }
+   }
+  },
+  "大众智能电动汽车中心": {
+   "origin": "合肥大学",
+   "strategies": {
+    "智能推荐": {
+     "distanceKm": 9,
+     "minutes": 20,
+     "roads": [
+      "翡翠路",
+      "云谷路"
+     ],
+     "waypoints": [
+      "云谷路"
+     ],
+     "points": [
+      [
+       120,
+       470
+      ],
+      [
+       180,
+       400
+      ],
+      [
+       230,
+       320
+      ],
+      [
+       270,
+       250
+      ],
+      [
+       300,
+       200
+      ]
+     ]
+    }
+   }
+  },
+  "充电站": {
+   "origin": "合肥大学",
+   "strategies": {
+    "智能推荐": {
+     "distanceKm": 3,
+     "minutes": 8,
+     "roads": [
+      "翡翠路"
+     ],
+     "waypoints": [],
+     "points": [
+      [
+       120,
+       470
+      ],
+      [
+       160,
+       430
+      ],
+      [
+       200,
+       380
+      ]
+     ]
+    }
+   }
+  },
+  "合肥新桥机场": {
+   "origin": "合肥大学",
+   "strategies": {
+    "智能推荐": {
+     "distanceKm": 38,
+     "minutes": 55,
+     "roads": [
+      "翡翠路",
+      "长江西路",
+      "机场高速"
+     ],
+     "waypoints": [
+      "长江西路",
+      "机场高速"
+     ],
+     "points": [
+      [
+       120,
+       470
+      ],
+      [
+       220,
+       400
+      ],
+      [
+       340,
+       320
+      ],
+      [
+       470,
+       240
+      ],
+      [
+       580,
+       180
+      ],
+      [
+       680,
+       120
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "flashbuy": [
+  {
+   "name": "车载手机支架",
+   "price": 39,
+   "tag": "车载好物"
+  },
+  {
+   "name": "车载充电器",
+   "price": 59,
+   "tag": "车载好物"
+  },
+  {
+   "name": "座椅靠垫",
+   "price": 89,
+   "tag": "舒适"
+  },
+  {
+   "name": "车载香薰",
+   "price": 29,
+   "tag": "空气"
+  },
+  {
+   "name": "颈枕",
+   "price": 49,
+   "tag": "舒适"
+  }
+ ]
+}

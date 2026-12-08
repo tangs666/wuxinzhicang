@@ -1,0 +1,1072 @@
+{
+  "meta": {
+    "project": "智能座舱助手重构版（青年源动力-智舱新风队）",
+    "generated_at": "2026-12-06T09:18:51.213Z",
+    "started_at": "2026-12-06T09:18:09.885Z",
+    "provider_base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-chat",
+    "node_version": "v22.23.5",
+    "platform": "win32",
+    "api_key_included": false
+  },
+  "summary": {
+    "total_rounds": 30,
+    "real_usage_rounds": 30,
+    "prompt_tokens_min": 1654,
+    "prompt_tokens_max": 1740,
+    "prompt_tokens_avg": 1728.63,
+    "prompt_tokens_sum": 51859,
+    "completion_tokens_sum": 2018,
+    "round10_prompt_tokens": 1736,
+    "round15_prompt_tokens": 1737,
+    "round30_prompt_tokens": 1727,
+    "drift_15_to_30_pct": 0.58,
+    "plateau_converged_le_15pct": true,
+    "ttfb_ms_avg": 364.93,
+    "ttfb_ms_min": 145,
+    "ttfb_ms_max": 757,
+    "latency_ms_avg": 851.3,
+    "latency_ms_min": 522,
+    "latency_ms_max": 1399,
+    "memory_recall_passed": 10,
+    "memory_recall_total": 10
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-06T09:18:10.705Z",
+      "request_id": "cfe37b9f-e838-420e-9fc0-aea19271f064",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "你好，我叫陈明，平时比较怕冷，帮我简单介绍一下你的座舱能耗管理能力。",
+      "reply": "陈明你好！ID.4座舱能耗管理：空调按需分区控温、内外循环智能切换，配合座椅加热比吹热风更省电；导航可选\"省电+避堵\"路线，回收制动补能。当前电量72%、续航269km，够用。需要我调座椅加热2档吗？",
+      "input_tokens": 1654,
+      "output_tokens": 71,
+      "total_tokens": 1725,
+      "usage": {
+        "prompt_tokens": 1654,
+        "completion_tokens": 71,
+        "total_tokens": 1725,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1654
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 362,
+      "latency_ms": 818
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-06T09:18:11.450Z",
+      "request_id": "2fbebe12-0609-47b5-b6c5-71a82d4d27c1",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "我平时最喜欢听孤勇者，长途开车时怎么兼顾舒适和省电？",
+      "reply": "长途兼顾舒适省电，建议：空调保持25度内循环+净化（车外小雨、PM2.5偏高，也护你花粉过敏）；主驾座椅加热2档代替调高温度更省电；匀速90-100km/h、少急加速，导航选“躲避拥堵”省电。要现在放《孤勇者》吗？",
+      "input_tokens": 1690,
+      "output_tokens": 77,
+      "total_tokens": 1767,
+      "usage": {
+        "prompt_tokens": 1690,
+        "completion_tokens": 77,
+        "total_tokens": 1767,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1690
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 313,
+      "latency_ms": 745
+    },
+    {
+      "round": 3,
+      "timestamp": "2026-12-06T09:18:12.289Z",
+      "request_id": "1082c97b-c36b-45c0-8f62-2112c282eec1",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "我春季容易花粉过敏，车里空气净化和内外循环该怎么搭配？",
+      "reply": "合肥小雨、PM2.5=68，建议：开内循环+空调净化，风量2档；花粉季别开外循环和天窗。需要我现在帮你切到内循环吗？",
+      "input_tokens": 1730,
+      "output_tokens": 43,
+      "total_tokens": 1773,
+      "usage": {
+        "prompt_tokens": 1730,
+        "completion_tokens": 43,
+        "total_tokens": 1773,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1730
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 408,
+      "latency_ms": 839
+    },
+    {
+      "round": 4,
+      "timestamp": "2026-12-06T09:18:12.983Z",
+      "request_id": "ae32c95f-e8ad-4f3c-afcf-3110db463edd",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "我养了一只叫团子的橘猫，周末带它去宠物医院坐车有什么注意事项？",
+      "reply": "带团子坐车建议：用航空箱或宠物安全带固定，别让它自由活动；出发前2小时少量喂食，防晕车呕吐；车内保持25度、内循环净化（你花粉过敏也适用）；车窗留缝别开大；备尿垫和湿巾。需要我导航去宠物医院吗？",
+      "input_tokens": 1732,
+      "output_tokens": 70,
+      "total_tokens": 1802,
+      "usage": {
+        "prompt_tokens": 1732,
+        "completion_tokens": 70,
+        "total_tokens": 1802,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1732
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 188,
+      "latency_ms": 694
+    },
+    {
+      "round": 5,
+      "timestamp": "2026-12-06T09:18:13.771Z",
+      "request_id": "b8ecbe2c-d6f1-44e0-bb0e-8e9037ae6f3a",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "我常去合肥南站接人，早高峰出发前一般需要提前做哪些座舱准备？",
+      "reply": "早高峰去合肥南站，建议出发前这样准备：\n\n1. **导航**：设“合肥南站”，选躲避拥堵，优先省电路线。\n2. **空气**：合肥小雨、PM2.5=68，开内循环+净化，防花粉。\n3. **温度**：空调25度，主驾座椅加热2档。\n4. **音乐**：放《孤勇者》。\n5. **电量**：当前72%、续航269km，够用，留意返程。\n\n需要我现在就帮你设置吗？",
+      "input_tokens": 1737,
+      "output_tokens": 115,
+      "total_tokens": 1852,
+      "usage": {
+        "prompt_tokens": 1737,
+        "completion_tokens": 115,
+        "total_tokens": 1852,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1737
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 210,
+      "latency_ms": 788
+    },
+    {
+      "round": 6,
+      "timestamp": "2026-12-06T09:18:14.734Z",
+      "request_id": "7fe02850-7bfc-4fa2-aa41-5a98f56c262f",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "我每天早上六点半跑步，跑完上车如果出汗多，空调怎么调更不容易着凉？",
+      "reply": "跑完出汗上车，建议：先开内循环+风量3档，温度设26度，别直吹；主驾座椅加热开2档暖身。等汗消了再切外循环。今天合肥小雨、PM2.5=68，花粉季优先内循环净化。",
+      "input_tokens": 1738,
+      "output_tokens": 63,
+      "total_tokens": 1801,
+      "usage": {
+        "prompt_tokens": 1738,
+        "completion_tokens": 63,
+        "total_tokens": 1801,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1738
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 449,
+      "latency_ms": 963
+    },
+    {
+      "round": 7,
+      "timestamp": "2026-12-06T09:18:15.907Z",
+      "request_id": "c48f792c-3696-43c4-bb66-138d0da4bde4",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "我平时喜欢喝热美式咖啡，长途服务区休息充电一般停多久比较合理？",
+      "reply": "长途服务区充电，建议充到80%就走，约25-30分钟，正好喝杯热美式、活动一下。快充80%后功率骤降，多等不划算。当前电量72%，补到80%很快。",
+      "input_tokens": 1737,
+      "output_tokens": 52,
+      "total_tokens": 1789,
+      "usage": {
+        "prompt_tokens": 1737,
+        "completion_tokens": 52,
+        "total_tokens": 1789,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1737
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 757,
+      "latency_ms": 1173
+    },
+    {
+      "round": 8,
+      "timestamp": "2026-12-06T09:18:17.004Z",
+      "request_id": "2cb45524-603f-45c0-b13c-4a84ab827973",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "冬天零下几度的时候，新能源车续航为什么会明显下降？",
+      "reply": "低温下电池电解液黏度增大、内阻升高，可用容量和放电效率下降；加上冬季开暖风耗电大（PTC加热功率高），所以续航明显缩水。建议提前预热、多用座椅加热、停车选地库。",
+      "input_tokens": 1731,
+      "output_tokens": 54,
+      "total_tokens": 1785,
+      "usage": {
+        "prompt_tokens": 1731,
+        "completion_tokens": 54,
+        "total_tokens": 1785,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1731
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 597,
+      "latency_ms": 1096
+    },
+    {
+      "round": 9,
+      "timestamp": "2026-12-06T09:18:17.957Z",
+      "request_id": "af12eed4-525e-4d45-9e39-beda7cde8d8e",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "磷酸铁锂电池在低温环境下快充前为什么要先预热电池？",
+      "reply": "低温下磷酸铁锂正极活性低、电解液黏度大、内阻升高，直接快充易析锂、损伤电池并延长充电时间。预热可提升电芯温度、降低内阻，让充电更快更安全。",
+      "input_tokens": 1726,
+      "output_tokens": 51,
+      "total_tokens": 1777,
+      "usage": {
+        "prompt_tokens": 1726,
+        "completion_tokens": 51,
+        "total_tokens": 1777,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1726
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 588,
+      "latency_ms": 953
+    },
+    {
+      "round": 10,
+      "timestamp": "2026-12-06T09:18:18.645Z",
+      "request_id": "def36556-1b5c-4448-a594-9f836fc3996b",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "主驾座椅加热2档搭配低风速空调，真的比单纯把空调开到28度更省电吗？",
+      "reply": "是的，更省电。座椅加热只加热身体接触面，功率约几十瓦；空调28度热风需加热整车空气，PTC功率可达数千瓦。你怕冷，建议座椅加热2档+空调25度低风量，体感更暖还省电。",
+      "input_tokens": 1736,
+      "output_tokens": 61,
+      "total_tokens": 1797,
+      "usage": {
+        "prompt_tokens": 1736,
+        "completion_tokens": 61,
+        "total_tokens": 1797,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1736
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 206,
+      "latency_ms": 688
+    },
+    {
+      "round": 11,
+      "timestamp": "2026-12-06T09:18:19.167Z",
+      "request_id": "ee0c643a-ef30-408f-90ee-45d49fc98f54",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "高速巡航时把能量回收调到高档还是低档更平顺？",
+      "reply": "高速巡航建议用低档回收：松电门滑行阻力小、车速变化平缓，更平顺也更省电；高档回收拖拽感强，易顿挫。城市跟车再用高档。",
+      "input_tokens": 1731,
+      "output_tokens": 45,
+      "total_tokens": 1776,
+      "usage": {
+        "prompt_tokens": 1731,
+        "completion_tokens": 45,
+        "total_tokens": 1776,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1731
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 186,
+      "latency_ms": 522
+    },
+    {
+      "round": 12,
+      "timestamp": "2026-12-06T09:18:19.827Z",
+      "request_id": "efa8c9ae-e2e0-4050-b35d-87f643a1769e",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "雨雪天气在城市高架上行驶，动能回收档位应该怎么选更安全？",
+      "reply": "雨雪天高架建议用**低档回收**：松电门滑行平顺、车轮不易因强回收突然减速打滑，跟车更稳。同时拉大车距、缓打方向缓刹车。需要我帮你把回收调到低档吗？",
+      "input_tokens": 1735,
+      "output_tokens": 58,
+      "total_tokens": 1793,
+      "usage": {
+        "prompt_tokens": 1735,
+        "completion_tokens": 58,
+        "total_tokens": 1793,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1735
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 268,
+      "latency_ms": 660
+    },
+    {
+      "round": 13,
+      "timestamp": "2026-12-06T09:18:21.047Z",
+      "request_id": "4b87bfa8-7ced-4745-8dfa-107179bf4b21",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "车内起雾的时候，用除雾功能和内外循环切换哪个见效更快？",
+      "reply": "前挡起雾时，**一键除雾（前风挡除霜）最快**：它会自动切外循环、开AC除湿、风量拉满直吹玻璃，几十秒见效。手动切外循环只是辅助手段，除湿力度不够。\n\n建议：先按除雾键，雾散后切回内循环+净化（你花粉过敏，正好）。",
+      "input_tokens": 1735,
+      "output_tokens": 80,
+      "total_tokens": 1815,
+      "usage": {
+        "prompt_tokens": 1735,
+        "completion_tokens": 80,
+        "total_tokens": 1815,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1735
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 501,
+      "latency_ms": 1219
+    },
+    {
+      "round": 14,
+      "timestamp": "2026-12-06T09:18:21.791Z",
+      "request_id": "8876b3e3-5a9a-4e5a-b24c-8b8db1703c4f",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "长时间停在地下车库再启动，车内VOC偏高应该先开窗还是先开净化？",
+      "reply": "先开窗。地下车库VOC偏高，先开窗通风30秒到1分钟把积聚气体排出去，再关窗开内循环+净化，效率更高。外面下雨、空气差，通风时间别太长。",
+      "input_tokens": 1740,
+      "output_tokens": 48,
+      "total_tokens": 1788,
+      "usage": {
+        "prompt_tokens": 1740,
+        "completion_tokens": 48,
+        "total_tokens": 1788,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1740
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 373,
+      "latency_ms": 744
+    },
+    {
+      "round": 15,
+      "timestamp": "2026-12-06T09:18:22.518Z",
+      "request_id": "8053f560-e947-484d-af6d-a513b8b07851",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "夏天暴晒后上车，如何最快把座舱温度降下来又不过度费电？",
+      "reply": "先开四窗+天窗通风30秒排热，再关窗开空调25度、风量5档、内循环，出风口朝上；主驾座椅通风开2档。降温后风量降到2档，省电又舒适。",
+      "input_tokens": 1737,
+      "output_tokens": 55,
+      "total_tokens": 1792,
+      "usage": {
+        "prompt_tokens": 1737,
+        "completion_tokens": 55,
+        "total_tokens": 1792,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1737
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 315,
+      "latency_ms": 727
+    },
+    {
+      "round": 16,
+      "timestamp": "2026-12-06T09:18:23.288Z",
+      "request_id": "181e7bd2-7703-4c67-924f-d715a595070d",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "如果剩余电量只剩20%还要跑40公里，有哪些实用的保电技巧？",
+      "reply": "电量20%约75km续航，跑40km可行但余量小。建议：关闭空调或调至22度低风量、切内循环；匀速60-80km/h，少急加速急刹；用导航躲避拥堵；关座椅加热；提前规划充电点。到站后尽快补电。",
+      "input_tokens": 1739,
+      "output_tokens": 68,
+      "total_tokens": 1807,
+      "usage": {
+        "prompt_tokens": 1739,
+        "completion_tokens": 68,
+        "total_tokens": 1807,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1739
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 333,
+      "latency_ms": 770
+    },
+    {
+      "round": 17,
+      "timestamp": "2026-12-06T09:18:23.813Z",
+      "request_id": "9efed8ef-49dd-4abf-8cad-888c24435fc0",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "日常通勤每周充一次电，电池充电上限设到80%还是90%更护电池？",
+      "reply": "日常通勤每周充一次，建议设80%上限更护电池。ID.4为三元锂，长期高电量存放会加速衰减；80%足够你一周通勤，跑合肥南站前再临时充满即可。",
+      "input_tokens": 1740,
+      "output_tokens": 49,
+      "total_tokens": 1789,
+      "usage": {
+        "prompt_tokens": 1740,
+        "completion_tokens": 49,
+        "total_tokens": 1789,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1740
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 171,
+      "latency_ms": 524
+    },
+    {
+      "round": 18,
+      "timestamp": "2026-12-06T09:18:24.356Z",
+      "request_id": "42b6be82-84cc-498d-a7e6-03e9ee0ad2ec",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "开启方向盘加热和座椅加热对整车百公里电耗大概影响多大？",
+      "reply": "方向盘加热约0.1-0.2kW，主驾座椅加热2档约0.1kW，合计对百公里电耗影响约0.3-0.5kWh，续航折损约1-2km，几乎可忽略。冬季比暖风省电得多，放心开。",
+      "input_tokens": 1729,
+      "output_tokens": 66,
+      "total_tokens": 1795,
+      "usage": {
+        "prompt_tokens": 1729,
+        "completion_tokens": 66,
+        "total_tokens": 1795,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1729
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 149,
+      "latency_ms": 543
+    },
+    {
+      "round": 19,
+      "timestamp": "2026-12-06T09:18:24.955Z",
+      "request_id": "ebcd5607-07fc-4df6-b654-2cc4c9774573",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "高速服务区快充时，为什么充到80%以后速度会明显变慢？",
+      "reply": "这是电池的充电保护策略：80%后进入恒压阶段，为防过充和析锂，BMS会主动降流，速度自然变慢。日常快充到80%即可，既护电池又省时间。",
+      "input_tokens": 1736,
+      "output_tokens": 50,
+      "total_tokens": 1786,
+      "usage": {
+        "prompt_tokens": 1736,
+        "completion_tokens": 50,
+        "total_tokens": 1786,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1736
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 185,
+      "latency_ms": 599
+    },
+    {
+      "round": 20,
+      "timestamp": "2026-12-06T09:18:25.567Z",
+      "request_id": "16394d75-cd96-4702-9bbe-f7b861b1494c",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "车内PM2.5降到35以下后，还需要一直开着最大风速的空气净化吗？",
+      "reply": "不需要。PM2.5降到35以下后，建议把风量从最大档降到2-3档维持即可，既省电又降噪。合肥今天小雨、空气一般，可保持内循环加净化常开，等数值稳定在20左右再切回自动风量。",
+      "input_tokens": 1736,
+      "output_tokens": 62,
+      "total_tokens": 1798,
+      "usage": {
+        "prompt_tokens": 1736,
+        "completion_tokens": 62,
+        "total_tokens": 1798,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1736
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 145,
+      "latency_ms": 612
+    },
+    {
+      "round": 21,
+      "timestamp": "2026-12-06T09:18:26.966Z",
+      "request_id": "06507f85-46a3-4b50-acbc-3d8b2ffd89ed",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "带家人长途自驾，前后排对温度感受不一样时怎么协调最舒服？",
+      "reply": "长途自驾温差协调建议：\n\n1. **主驾25度**（您怕冷，保持习惯温度），后排独立出风口调低1-2度，怕热的家人坐后排。\n2. **风向朝上**，冷风下沉更均匀，避免直吹。\n3. 每2小时开一次外循环换气3分钟，再切回内循环。\n4. 后排可备薄毯，冷热各取所需。\n\n需要我帮您把空调设为25度、风向调上吗？",
+      "input_tokens": 1731,
+      "output_tokens": 109,
+      "total_tokens": 1840,
+      "usage": {
+        "prompt_tokens": 1731,
+        "completion_tokens": 109,
+        "total_tokens": 1840,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1731
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 626,
+      "latency_ms": 1399
+    },
+    {
+      "round": 22,
+      "timestamp": "2026-12-06T09:18:28.160Z",
+      "request_id": "ea6681c6-5197-45a1-9d3f-2a76a42f0e8e",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "夜间在没有路灯的郊区道路开车，灯光使用有哪些安全注意点？",
+      "reply": "夜间无路灯郊区道路灯光建议：\n\n1. 开远光灯，会车、跟车、超车前150米切近光；\n2. 雾天或小雨开雾灯，别开远光（雨雾反射炫目）；\n3. 车速降到能见度范围内可刹停；\n4. 车内灯关闭，避免反光影响视线。\n\n合肥当前小雨，建议开雾灯+近光。",
+      "input_tokens": 1724,
+      "output_tokens": 89,
+      "total_tokens": 1813,
+      "usage": {
+        "prompt_tokens": 1724,
+        "completion_tokens": 89,
+        "total_tokens": 1813,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1724
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 554,
+      "latency_ms": 1194
+    },
+    {
+      "round": 23,
+      "timestamp": "2026-12-06T09:18:29.101Z",
+      "request_id": "f3618d62-45bc-4080-9c35-6a695f72310d",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "胎压偏低会对新能源车的实际续航产生多大影响？",
+      "reply": "胎压偏低会明显增加滚阻，一般每低0.5bar，电耗约增2%-4%，续航相应缩水。建议冷车胎压保持厂家标准值（通常2.5-2.8bar），过低还影响轮胎寿命和操控安全。需要我帮你查当前胎压吗？",
+      "input_tokens": 1719,
+      "output_tokens": 68,
+      "total_tokens": 1787,
+      "usage": {
+        "prompt_tokens": 1719,
+        "completion_tokens": 68,
+        "total_tokens": 1787,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1719
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 452,
+      "latency_ms": 941
+    },
+    {
+      "round": 24,
+      "timestamp": "2026-12-06T09:18:29.768Z",
+      "request_id": "c2a7d106-1619-4003-9a5d-e408adf71dea",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "连续下长坡路段，强能量回收除了省电还有什么安全好处？",
+      "reply": "长下坡用强能量回收，还能靠电机反拖产生制动力，减少踩刹车频率，避免刹车片过热导致的热衰减甚至失灵，提升下坡安全性；同时车速更稳、可控性更好。雨天路滑时注意回收强度别过大，防驱动轮打滑。",
+      "input_tokens": 1726,
+      "output_tokens": 62,
+      "total_tokens": 1788,
+      "usage": {
+        "prompt_tokens": 1726,
+        "completion_tokens": 62,
+        "total_tokens": 1788,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1726
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 190,
+      "latency_ms": 666
+    },
+    {
+      "round": 25,
+      "timestamp": "2026-12-06T09:18:30.938Z",
+      "request_id": "68992f01-25d3-446a-8edc-56aa1d6405ad",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "车机语音助手在高速风噪较大的时候，怎么说话识别率更高？",
+      "reply": "高速风噪大时提高识别率，建议：1）关窗、关天窗，减少风噪直入；2）空调风量降到2档以下，别对着麦克风；3）说话稍慢、吐字清晰，靠近车顶麦克风；4）一次只说一个指令，别连说长句。需要我帮你关窗并调低风量吗？",
+      "input_tokens": 1731,
+      "output_tokens": 82,
+      "total_tokens": 1813,
+      "usage": {
+        "prompt_tokens": 1731,
+        "completion_tokens": 82,
+        "total_tokens": 1813,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1731
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 551,
+      "latency_ms": 1170
+    },
+    {
+      "round": 26,
+      "timestamp": "2026-12-06T09:18:31.801Z",
+      "request_id": "30af14b5-dc90-46af-b80e-876bfaffdd48",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "出发前手机远程提前开空调预热座舱，插着充电枪和不插枪有什么区别？",
+      "reply": "插枪时预热用的是电网电，不耗电池、续航不掉；不插枪则靠电池供电，会掉几公里续航，低温下更明显。建议出发前插枪预热，顺便把电池也暖了，起步更省电。",
+      "input_tokens": 1738,
+      "output_tokens": 53,
+      "total_tokens": 1791,
+      "usage": {
+        "prompt_tokens": 1738,
+        "completion_tokens": 53,
+        "total_tokens": 1791,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1738
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 375,
+      "latency_ms": 863
+    },
+    {
+      "round": 27,
+      "timestamp": "2026-12-06T09:18:32.728Z",
+      "request_id": "b1df9758-4ede-4954-bb51-b547bccb881d",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "如果途中遇到突发暴雨导致能见度很低，座舱内应该立刻联动哪些功能？",
+      "reply": "暴雨低能见度，建议立刻联动：\n\n1. **开雾灯+前后车灯**，提升可见与被见；\n2. **关窗关天窗**，防雨入舱；\n3. **空调切内循环**，防潮防雾、护你花粉过敏；\n4. **降速+开双闪**，保持车距。\n\n需要我现在就开启雾灯和内外循环吗？",
+      "input_tokens": 1740,
+      "output_tokens": 87,
+      "total_tokens": 1827,
+      "usage": {
+        "prompt_tokens": 1740,
+        "completion_tokens": 87,
+        "total_tokens": 1827,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1740
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 379,
+      "latency_ms": 927
+    },
+    {
+      "round": 28,
+      "timestamp": "2026-12-06T09:18:33.929Z",
+      "request_id": "524d778d-b9c7-4a2d-a34d-278a76fa98bc",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "新能源车长时间停放半个月不开，电量保持在多少比较合适？",
+      "reply": "建议保持 **50%~60%**（约55%最佳），别满电也别亏电。停放前用慢充充到该区间，关闭哨兵/远程唤醒，每2~3周补一次电。您当前72%，可正常使用到约55%再停。",
+      "input_tokens": 1730,
+      "output_tokens": 61,
+      "total_tokens": 1791,
+      "usage": {
+        "prompt_tokens": 1730,
+        "completion_tokens": 61,
+        "total_tokens": 1791,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1730
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 747,
+      "latency_ms": 1201
+    },
+    {
+      "round": 29,
+      "timestamp": "2026-12-06T09:18:34.641Z",
+      "request_id": "7853256a-588f-4123-a4c1-f4912e2b120c",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "日常城市拥堵路段频繁启停，经济模式和舒适模式体验差在哪？",
+      "reply": "经济模式：动力输出更柔和、空调功率受限，启停更平顺省电，但起步偏肉、加速响应慢。\n\n舒适模式：动力响应快、空调全功率，跟车更跟脚，但拥堵时电耗略高、松踩易顿挫。\n\n您怕冷，建议舒适模式+座椅加热2档，兼顾体感与能耗。",
+      "input_tokens": 1724,
+      "output_tokens": 79,
+      "total_tokens": 1803,
+      "usage": {
+        "prompt_tokens": 1724,
+        "completion_tokens": 79,
+        "total_tokens": 1803,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1724
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 182,
+      "latency_ms": 712
+    },
+    {
+      "round": 30,
+      "timestamp": "2026-12-06T09:18:35.430Z",
+      "request_id": "81b1f861-ce1e-4e5f-a038-1110d866aa41",
+      "model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "finish_reason": "stop",
+      "input": "总结一下你作为智能座舱助手，在冬季通勤场景下能帮我做的三件事。",
+      "reply": "冬季通勤我能帮你：\n\n1. **预热舒适**：提前开空调25度热风、主驾座椅加热2档，方向盘加热，上车即暖。\n2. **省电避堵**：早高峰用经济模式+躲避拥堵路线导航，兼顾省电与准时。\n3. **空气与娱乐**：花粉/雾霾天切内循环+净化，路上放《孤勇者》提神。",
+      "input_tokens": 1727,
+      "output_tokens": 90,
+      "total_tokens": 1817,
+      "usage": {
+        "prompt_tokens": 1727,
+        "completion_tokens": 90,
+        "total_tokens": 1817,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1727
+      },
+      "token_source": "real",
+      "llm_calls": 1,
+      "ttfb_ms": 188,
+      "latency_ms": 789
+    }
+  ],
+  "memory_recall": [
+    {
+      "id": 1,
+      "question": "我叫什么名字？",
+      "expected_any": [
+        "陈明"
+      ],
+      "reply": "您叫陈明。",
+      "passed": true,
+      "request_id": "9d1da8af-4ff8-4a11-bd25-d07a58f940ae",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 5,
+        "total_tokens": 254,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 249
+      },
+      "latency_ms": 602
+    },
+    {
+      "id": 2,
+      "question": "我平时最喜欢听哪首歌？",
+      "expected_any": [
+        "孤勇者"
+      ],
+      "reply": "你最喜欢听《孤勇者》。",
+      "passed": true,
+      "request_id": "357dbe3a-a287-4ab4-8e91-e13956708731",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 252,
+        "completion_tokens": 8,
+        "total_tokens": 260,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 252
+      },
+      "latency_ms": 576
+    },
+    {
+      "id": 3,
+      "question": "我对冷热有什么偏好？",
+      "expected_any": [
+        "怕冷",
+        "25"
+      ],
+      "reply": "您怕冷，习惯冬天25度热风，主驾座椅加热2档。当前空调已设25度。",
+      "passed": true,
+      "request_id": "6b280f84-a31e-4db1-be31-1e14379ddcbe",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 251,
+        "completion_tokens": 25,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 251
+      },
+      "latency_ms": 479
+    },
+    {
+      "id": 4,
+      "question": "我有什么过敏情况？",
+      "expected_any": [
+        "花粉"
+      ],
+      "reply": "你对春季花粉过敏，空气差时建议优先内循环加净化。当前车内PM2.5=68，需要我帮你开启净化吗？",
+      "passed": true,
+      "request_id": "e76f589b-57d9-4742-ae5c-64d7bae11966",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 31,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 250
+      },
+      "latency_ms": 356
+    },
+    {
+      "id": 5,
+      "question": "我养了什么宠物，它叫什么？",
+      "expected_any": [
+        "猫",
+        "团子"
+      ],
+      "reply": "你养了一只橘猫，叫团子。",
+      "passed": true,
+      "request_id": "1d544a0e-5e54-496b-b473-9ff20f6c27d8",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 253,
+        "completion_tokens": 10,
+        "total_tokens": 263,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 253
+      },
+      "latency_ms": 588
+    },
+    {
+      "id": 6,
+      "question": "我常去哪个车站？",
+      "expected_any": [
+        "合肥南站"
+      ],
+      "reply": "您常去合肥南站。",
+      "passed": true,
+      "request_id": "30fbfa1f-f3a7-4b37-b251-ca0aad6fdf3c",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 251,
+        "completion_tokens": 7,
+        "total_tokens": 258,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 251
+      },
+      "latency_ms": 423
+    },
+    {
+      "id": 7,
+      "question": "我每天早上有什么习惯？",
+      "expected_any": [
+        "跑步"
+      ],
+      "reply": "您每天早上六点半有跑步的习惯。",
+      "passed": true,
+      "request_id": "c7b2e173-9072-4489-a879-8d9ff030aa35",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 8,
+        "total_tokens": 258,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 250
+      },
+      "latency_ms": 231
+    },
+    {
+      "id": 8,
+      "question": "我平时喜欢喝什么饮品？",
+      "expected_any": [
+        "美式",
+        "咖啡"
+      ],
+      "reply": "您喜欢热美式咖啡。",
+      "passed": true,
+      "request_id": "f371396d-0ae4-43bf-8d48-222031791a06",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 252,
+        "completion_tokens": 7,
+        "total_tokens": 259,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 252
+      },
+      "latency_ms": 352
+    },
+    {
+      "id": 9,
+      "question": "我主驾座椅加热平时偏好几档？",
+      "expected_any": [
+        "2"
+      ],
+      "reply": "你主驾座椅加热偏好是2档。",
+      "passed": true,
+      "request_id": "898ffae1-2ab8-4591-8301-b758551e7881",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 255,
+        "completion_tokens": 10,
+        "total_tokens": 265,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 255
+      },
+      "latency_ms": 406
+    },
+    {
+      "id": 10,
+      "question": "我早高峰通勤的路线偏好是什么？",
+      "expected_any": [
+        "省电",
+        "拥堵"
+      ],
+      "reply": "你早高峰通勤偏好省电且避开拥堵路段，建议开启经济模式并让导航优先避堵。",
+      "passed": true,
+      "request_id": "31822cb7-df58-471d-8518-8361103f9f29",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 255,
+        "completion_tokens": 24,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 255
+      },
+      "latency_ms": 947
+    }
+  ]
+}
