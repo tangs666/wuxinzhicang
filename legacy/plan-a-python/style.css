@@ -1,0 +1,106 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #0f1b2d; color: #e8eef5; }
+header { padding: 16px 20px; background: #16283f; border-bottom: 1px solid #2a425e; }
+h1 { margin: 0; font-size: 20px; }
+.tag { font-size: 12px; background: #1e7d5a; padding: 3px 8px; border-radius: 12px; vertical-align: middle; }
+.sub { margin: 6px 0 0; color: #9fb3c8; font-size: 13px; }
+main { padding: 16px 20px; }
+.overview-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+.page { display: none; }
+.page.active { display: block; }
+.pagenav { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px 0; position: sticky; top: 0; background: #0f1b2d; z-index: 5; }
+.pagenav button { flex: 1 1 90px; min-height: 44px; background: #22394f; color: #e8eef5; border: 1px solid #2a425e; border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 14px; }
+.pagenav button.active { background: #1e7d5a; border-color: #1e7d5a; }
+.pagenav button:hover { background: #27936c; }
+section { background: #16283f; border: 1px solid #2a425e; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.page section { margin-bottom: 0; }
+svg { max-width: 100%; height: auto; }
+.chat { height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 92%; padding: 10px 12px; border-radius: 10px; line-height: 1.6; font-size: 14px; white-space: pre-wrap; }
+.msg.user { align-self: flex-end; background: #2563eb; }
+.msg.assistant { align-self: flex-start; background: #22394f; }
+.msg .meta { display: block; margin-top: 6px; font-size: 12px; color: #9fb3c8; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.quick button, .input-row button { background: #1e7d5a; color: #fff; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.quick button:hover, .input-row button:hover { background: #27936c; }
+.input-row { display: flex; gap: 8px; }
+.input-row input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #2a425e; background: #0f1b2d; color: #fff; }
+.hint { color: #9fb3c8; font-size: 12px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.card { background: #0f1b2d; border: 1px solid #2a425e; border-radius: 10px; padding: 10px; }
+.card span { display: block; font-size: 12px; color: #9fb3c8; }
+.card b { font-size: 18px; }
+/* v0.4.3 精致化：开着的卡片绿边绿底、关着的灰底，一眼分清状态 */
+.card.on { border-color: #2ea88a; background: #123528; }
+.card.on b { color: #7ee2b8; }
+.total-grid { grid-template-columns: repeat(3, 1fr); }
+.total-grid .card b { font-size: 15px; }
+/* 整车状态图：可点的部件鼠标变手形，悬停高亮 */
+.car-part { cursor: pointer; }
+.car-part:hover { stroke: #2ea88a; stroke-width: 2; }
+/* 第 4.9 步：首页顶部规划横幅（新颖点一句话置顶） */
+.plan-banner { margin: 8px 0 0; padding: 10px 12px; background: #123528; border: 1px solid #2ea88a; border-left: 4px solid #2ea88a; border-radius: 8px; color: #d6e2ee; font-size: 14px; line-height: 1.6; }
+/* 画像摘要置顶：加粗加绿边，状态页顶部一眼看到 */
+#prefLine { font-weight: 600; color: #cfe0ef; border-left: 3px solid #2ea88a; padding-left: 8px; }
+/* 一键场景卡片（特斯拉式快捷指令自动化） */
+.scene-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.scene { display: flex; flex-direction: column; gap: 6px; }
+.scene b { font-size: 15px; }
+.scene span { font-size: 12px; color: #9fb3c8; line-height: 1.5; }
+.scene button { background: #1e7d5a; color: #fff; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.scene button:hover { background: #27936c; }
+/* 底部常驻空调栏（特斯拉式）：固定在页面底部，空调温度/开关/座椅加热/音量/灯光常驻 */
+#bottomBar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 10px 16px; background: #16283f; border-top: 1px solid #2a425e; font-size: 13px; color: #d6e2ee; }
+#bottomBar button { background: #1e7d5a; color: #fff; border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+#bottomBar button:hover { background: #27936c; }
+body { padding-bottom: 56px; }
+h2, h3 { margin: 14px 0 8px; font-size: 16px; }
+h3 { font-size: 14px; color: #cfe0ef; }
+.bar-row { display: grid; grid-template-columns: 90px 1fr 70px; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
+.bar { background: #0f1b2d; border-radius: 6px; height: 12px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #2ea88a; width: 0%; }
+.line { font-size: 13px; line-height: 1.6; color: #d6e2ee; }
+.explain { margin-top: 10px; background: #0f1b2d; border-left: 3px solid #2ea88a; padding: 10px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table th, table td { border: 1px solid #2a425e; padding: 6px 8px; text-align: left; }
+table th { background: #0f1b2d; }
+@media (max-width: 900px) { .overview-grid { grid-template-columns: 1fr; } }
+/* v0.4 新增：状态栏、座舱图、焦点高亮、录音脉冲、审计表 */
+.statusbar { font-size: 13px; }
+.statusbar b { color: #e8eef5; }
+/* v0.4.3 精致化：标题与区块间距拉开，按钮加过渡，聊天区加边框 */
+section h2 { margin-top: 0; padding-bottom: 8px; border-bottom: 1px solid #2a425e; }
+section h3 { margin-top: 18px; }
+.chat { border: 1px solid #2a425e; border-radius: 10px; padding: 10px; background: #0f1b2d; }
+.quick button, .input-row button { transition: background .15s ease; }
+.msg.assistant { border: 1px solid #2a425e; }
+.help { margin-top: 8px; font-size: 13px; color: #9fb3c8; }
+.help summary { cursor: pointer; color: #cfe0ef; }
+.help p { margin: 6px 0 0; }
+.card.focused { border-color: #2ea88a; box-shadow: 0 0 0 2px #2ea88a, 0 0 12px rgba(46, 168, 138, .7); animation: breathe 2s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { box-shadow: 0 0 0 2px #2ea88a, 0 0 6px rgba(46, 168, 138, .4); } 50% { box-shadow: 0 0 0 2px #2ea88a, 0 0 16px rgba(46, 168, 138, .9); } }
+#voiceBtn.listening { background: #e11d48; animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+#cockpit { margin: 4px 0 10px; }
+#auditTable { overflow-x: auto; }
+/* 第 5.1 步问题 6（P1）：审计表加了两列，表放宽；时间列不换行，状态变化列限宽换行。 */
+#auditTable table { min-width: 780px; }
+#auditTable table td:first-child { white-space: nowrap; }
+#auditTable table td:nth-child(6) { max-width: 220px; word-break: break-word; }
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  h1 { font-size: 17px; }
+  header, main { padding-left: 12px; padding-right: 12px; }
+  .pagenav { padding-left: 12px; padding-right: 12px; gap: 6px; }
+  .pagenav button { flex: 1 1 28%; font-size: 13px; padding: 10px 6px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .card b { font-size: 16px; }
+  .chat { height: 300px; }
+  .quick button { padding: 10px 10px; font-size: 13px; }
+  .input-row { flex-wrap: wrap; }
+  .input-row input { flex: 1 1 100%; }
+  .input-row button { flex: 1; min-height: 44px; }
+  .bar-row { grid-template-columns: 76px 1fr 56px; }
+  table { font-size: 12px; display: block; overflow-x: auto; }
+  .msg { max-width: 100%; }
+}
