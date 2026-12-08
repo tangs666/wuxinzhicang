@@ -4,7 +4,7 @@
 
 > **公开查看，禁止商用和比赛使用。** 本仓库可供查看、学习和个人非商业评估；未经智舱新风队书面许可，不得用于商业用途，也不得用于任何比赛、竞赛、黑客松、评奖或课程提交。详见 `LICENSE.md`。第三方组件仍遵循其原许可证。
 
-![悟心智舱运行截图](docs/screenshots/overview-1280x720.png)
+![悟心智舱运行截图](docs/screenshots/overview-1280x720.svg)
 
 大众汽车第二届“青年星引力”创新大赛（合肥大学 B2 类）初赛作品。
 主底座：QwenAudio/qwen-audio-agent `examples/smart-cockpit`（Apache-2.0，见 ANALYSIS.md）。
