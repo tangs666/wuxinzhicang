@@ -20,6 +20,9 @@
 
 ## 下载与 Release
 
+- [最新项目 Release 下载](https://github.com/tangs666/wuxinzhicang/releases/tag/v0.2.6-public)
+- [方案 A 老版本下载](https://github.com/tangs666/wuxinzhicang/tree/main/legacy/plan-a-python)（最初基础版，保留在仓库中）
+
 完整本地包应通过 GitHub Release 发布，包含车模、图片、PDF、DOCX 等二进制资产；仓库源码可直接克隆查看。Release 资产清单和发布说明见 `docs/RELEASE.md`。
 主底座：QwenAudio/qwen-audio-agent `examples/smart-cockpit`（Apache-2.0，见 ANALYSIS.md）。
 **原版（Python，`workspace/goals/goal-2/cockpit-assistant/`）不动，本包是并行的第二方案。**

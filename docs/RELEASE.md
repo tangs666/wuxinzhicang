@@ -15,3 +15,5 @@ Release 应包含完整本地包压缩文件，至少包括：
 说明：GitHub 连接器当前只能推送文本文件，不能创建 Release 或上传二进制 Release 资产；Release 资产需要通过 GitHub 网页、Git 命令行或 GitHub CLI 发布。
 
 完整资产可用 `scripts/publish-to-github.ps1` 在 Windows 上通过 Git/GitHub CLI 发布；脚本会克隆仓库、复制完整包、排除密钥和日志、推送，并尝试创建 Release。
+
+方案 A 老版本保留在 `legacy/plan-a-python/`，下载入口：https://github.com/tangs666/wuxinzhicang/tree/main/legacy/plan-a-python 。它是最开始的基础版，当前主推仍是根目录最新项目。
