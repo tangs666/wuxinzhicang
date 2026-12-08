@@ -4,4 +4,4 @@
 
 ![悟心智舱 3D 车模运行截图](screenshots/overview-3d-1280x720.svg)
 
-3D 展示短视频文件：`docs/screenshots/wuxin-3d-showcase.mp4`。该文件为二进制资产，完整包和 Release 中应一并提供。
+[观看 3D 展示视频](screenshots/wuxin-3d-showcase.mp4)

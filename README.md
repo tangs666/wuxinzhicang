@@ -6,6 +6,8 @@
 
 ![悟心智舱运行截图](docs/screenshots/overview-3d-1280x720.svg)
 
+[观看 3D 展示视频](docs/screenshots/wuxin-3d-showcase.mp4)
+
 大众汽车第二届“青年星引力”创新大赛（合肥大学 B2 类）初赛作品。
 
 ## 核心亮点
