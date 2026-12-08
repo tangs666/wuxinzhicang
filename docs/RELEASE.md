@@ -13,3 +13,5 @@ Release 应包含完整本地包压缩文件，至少包括：
 不要把 `.env.local`、`memory.json`、日志或真实 API Key 放进 Release。
 
 说明：GitHub 连接器当前只能推送文本文件，不能创建 Release 或上传二进制 Release 资产；Release 资产需要通过 GitHub 网页、Git 命令行或 GitHub CLI 发布。
+
+完整资产可用 `scripts/publish-to-github.ps1` 在 Windows 上通过 Git/GitHub CLI 发布；脚本会克隆仓库、复制完整包、排除密钥和日志、推送，并尝试创建 Release。
