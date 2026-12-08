@@ -6,6 +6,7 @@
 - `client/public/id4-model-fast.glb`：压缩车模，约 14 MB。
 - `client/public/desert-sunset-bg.jpg`：荒漠夕阳背景图。
 - `client/public/silver-suv.png`：静态车辆图，WebGL 不可用时降级显示。
-- `docs/screenshots/overview-1280x720.png`：1280×720 运行截图。
+- `docs/screenshots/overview-3d-1280x720.png`：1280×720 WebGL 3D 车模运行截图。
+- `docs/screenshots/wuxin-3d-showcase.mp4`：3D 展示短视频。
 - `A1证据_修订版_当前复测补充.pdf`：证据补充 PDF。
 - `quant_evidence_source.docx`：量化证据源文档。

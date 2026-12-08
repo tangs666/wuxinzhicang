@@ -4,9 +4,13 @@
 
 > **公开查看，禁止商用和比赛使用。** 本仓库可供查看、学习和个人非商业评估；未经智舱新风队书面许可，不得用于商业用途，也不得用于任何比赛、竞赛、黑客松、评奖或课程提交。详见 `LICENSE.md`。第三方组件仍遵循其原许可证。
 
-![悟心智舱运行截图](docs/screenshots/overview-1280x720.svg)
+![悟心智舱运行截图](docs/screenshots/overview-3d-1280x720.svg)
 
 大众汽车第二届“青年星引力”创新大赛（合肥大学 B2 类）初赛作品。
+
+## 下载与 Release
+
+完整本地包应通过 GitHub Release 发布，包含车模、图片、PDF、DOCX 等二进制资产；仓库源码可直接克隆查看。Release 资产清单和发布说明见 `docs/RELEASE.md`。
 主底座：QwenAudio/qwen-audio-agent `examples/smart-cockpit`（Apache-2.0，见 ANALYSIS.md）。
 **原版（Python，`workspace/goals/goal-2/cockpit-assistant/`）不动，本包是并行的第二方案。**
 
