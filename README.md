@@ -4,11 +4,9 @@
 
 > **公开查看，禁止商用和比赛使用。** 本仓库可供查看、学习和个人非商业评估；未经智舱新风队书面许可，不得用于商业用途，也不得用于任何比赛、竞赛、黑客松、评奖或课程提交。详见 `LICENSE.md`。第三方组件仍遵循其原许可证。
 
-![悟心智舱运行截图](docs/screenshots/overview-3d-1280x720.svg)
+![悟心智舱运行截图](docs/screenshots/overview-3d-1280x720.png)
 
-![悟心智舱 3D 车模旋转展示](docs/screenshots/wuxin-3d-showcase.svg)
-
-[观看 3D 展示视频](docs/screenshots/wuxin-3d-showcase.mp4)
+[观看 3D 展示视频](https://raw.githubusercontent.com/tangs666/wuxinzhicang/main/docs/screenshots/wuxin-3d-showcase.mp4)
 
 大众汽车第二届“青年星引力”创新大赛（合肥大学 B2 类）初赛作品。
 
@@ -175,3 +173,24 @@ Linux / Mac：`./start.sh`。
 ## 演示视频
 
 视频 <3 分钟、<300MB，本身另做、不塞进 zip；脚本大纲在 `REPORT.md` 里。
+
+
+## 未来展望
+
+- 支持自定义唤醒词（Wake Word）
+- 增加更多 UI 主题与波形样式
+- 支持本地历史对话记忆导出
+- 提升 3D 车模交互细节与真实数据接入能力
+- 完善能耗、空气健康与导航联动的解释性展示
+
+## 欢迎贡献
+
+如果你有好的想法或发现了 Bug，欢迎提交 Issue 或 Pull Request 参与建设。主分支已开启保护，贡献需要通过 Pull Request 审核后合并。
+
+如果这个项目对你有帮助，欢迎点一个 Star 支持一下。
+
+## 许可证与版权声明
+
+本项目公开查看、学习和个人非商业评估；未经智舱新风队书面许可，不得用于商业用途，也不得用于任何比赛、竞赛、黑客松、评奖或课程提交。详见 `LICENSE.md`。
+
+第三方组件和资产仍遵循其原许可证，包括 Qwen 相关材料 Apache-2.0、Three.js MIT、ID.4 车模 CC BY 4.0（作者 tonielpro520）。
